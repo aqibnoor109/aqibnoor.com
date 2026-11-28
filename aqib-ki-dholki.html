@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="Aqib ki Dholki">
+<meta property="og:description" content="Wednesday 16 December 2026, 8:00 pm at Aqib’s home. Tap to open your invitation.">
+<meta name="description" content="Wednesday 16 December 2026, 8:00 pm at Aqib’s home.">
+<title>Aqib ki Dholki</title>
+<meta name="description" content="You are invited to Aqib ki Dholki, 16 December 2026, at Aqib’s home. An old 90s style dholki.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Amiri:wght@400;700&family=VT323&family=Caveat:wght@500;700&family=Alegreya:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4d9dd;
+  --paper:#fff5ee;
+  --ink:#2b1712;
+  --soft:#6b4a40;
+  --green:#2f5d3a;
+  --gold:#a8771c;
+  --pink:#c2185b;
+  --marigold:#e8920f;
+  --line:rgba(43,23,18,.18);
+  --tape-bg:#15120f;
+  --tape-ink:#f3e6cc;
+  --tape-accent:#ff8a1f;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f2219;
+    --paper:#183326;
+    --ink:#f5e6cc;
+    --soft:#c9b391;
+    --green:#8fc49a;
+    --gold:#e3b856;
+    --pink:#ff6fa5;
+    --marigold:#ffab3d;
+    --line:rgba(245,230,204,.2);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f2219;--paper:#183326;--ink:#f5e6cc;--soft:#c9b391;--green:#8fc49a;
+  --gold:#e3b856;--pink:#ff6fa5;--marigold:#ffab3d;--line:rgba(245,230,204,.2);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+html,body{margin:0}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Alegreya",Georgia,"Times New Roman",serif;
+  font-size:18px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+img,svg{max-width:100%}
+button,a{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:3px;border-radius:6px}
+
+/* film grain and scanlines over everything */
+.grain{
+  position:fixed;inset:-50%;pointer-events:none;z-index:50;opacity:.09;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation:grain 1s steps(6) infinite;
+}
+.scan{
+  position:fixed;inset:0;pointer-events:none;z-index:49;opacity:.05;
+  background:repeating-linear-gradient(0deg,#000 0 1px,transparent 1px 3px);
+}
+@keyframes grain{
+  0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-2%)}
+  60%{transform:translate(-2%,-4%)}80%{transform:translate(4%,2%)}100%{transform:translate(0,0)}
+}
+
+/* VHS on-screen display */
+.osd{
+  position:fixed;left:14px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:40;
+  font-family:"VT323",ui-monospace,monospace;font-size:24px;line-height:1;
+  color:var(--tape-ink);text-shadow:2px 0 var(--pink),-2px 0 #2bb6c9;
+  mix-blend-mode:difference;pointer-events:none;
+}
+.osd-date{
+  position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:40;
+  font-family:"VT323",ui-monospace,monospace;font-size:22px;line-height:1;
+  color:var(--tape-accent);text-shadow:0 0 6px rgba(255,138,31,.6);pointer-events:none;
+}
+
+/* ---------- intro: the cassette ---------- */
+.intro{
+  position:fixed;inset:0;z-index:60;
+  background:var(--tape-bg);color:var(--tape-ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
+  padding:calc(env(safe-area-inset-top,0px) + 24px) 24px calc(env(safe-area-inset-bottom,0px) + 24px);
+  transition:transform .9s cubic-bezier(.7,0,.2,1),opacity .9s;
+}
+.intro.gone{transform:translateY(-104%);opacity:.6;pointer-events:none}
+.intro-note{
+  font-family:"Caveat",cursive;font-size:24px;color:var(--tape-ink);opacity:.8;margin:0;text-align:center;
+}
+.cassette{width:min(340px,86vw);height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
+.reel{transform-box:fill-box;transform-origin:center}
+.spinning .reel{animation:spin 1.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.play-btn{
+  display:inline-flex;align-items:center;gap:12px;cursor:pointer;
+  background:var(--tape-accent);color:var(--tape-bg);
+  border:0;border-radius:4px;padding:14px 28px;
+  font-family:"VT323",ui-monospace,monospace;font-size:30px;line-height:1;
+  box-shadow:0 4px 0 #9c4a00;
+  transition:transform .12s,box-shadow .12s;
+}
+.play-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #9c4a00}
+.play-btn svg{width:20px;height:20px}
+
+/* ---------- page ---------- */
+main{max-width:520px;margin:0 auto;padding:0 0 96px}
+
+.bunting{display:block;width:100%;height:58px}
+
+.opening{text-align:center;padding:28px 24px 8px}
+.bismillah{
+  font-family:"Amiri","Traditional Arabic","Geeza Pro",serif;font-size:34px;line-height:1.5;
+  color:var(--green);margin:0;direction:rtl;
+}
+.bismillah-en{margin:4px 0 0;font-style:italic;color:var(--soft);font-size:16px}
+
+.title-block{text-align:center;padding:36px 16px 12px;position:relative}
+.invite-line{font-family:"Caveat",cursive;font-size:28px;color:var(--soft);margin:0 0 4px}
+h1{
+  font-family:"Rozha One","Didot",Georgia,serif;font-weight:400;
+  font-size:clamp(64px,19vw,104px);line-height:.92;margin:0;
+  color:var(--pink);
+  /* misregistered print, like a 90s offset card */
+  text-shadow:3px 3px 0 var(--marigold),6px 6px 0 var(--green);
+  letter-spacing:.5px;
+}
+h1 span{display:block}
+h1 .ki{
+  font-family:"Caveat",cursive;font-weight:700;font-size:.42em;line-height:1.1;
+  color:var(--ink);text-shadow:none;margin:6px 0 2px;
+}
+.lede{max-width:30ch;margin:24px auto 0;color:var(--ink);font-size:19px}
+
+/* tape counter */
+.counter{margin:40px 20px 0;text-align:center}
+.counter-face{
+  display:inline-flex;gap:10px;background:var(--tape-bg);color:var(--tape-accent);
+  border-radius:8px;padding:14px 16px 10px;border:3px solid var(--gold);
+  box-shadow:inset 0 0 18px rgba(255,138,31,.15);
+}
+.digit{display:flex;flex-direction:column;align-items:center;min-width:56px}
+.digit b{font-family:"VT323",ui-monospace,monospace;font-weight:400;font-size:46px;line-height:1;
+  text-shadow:0 0 8px rgba(255,138,31,.55)}
+.digit small{font-family:"VT323",ui-monospace,monospace;font-size:17px;color:var(--tape-ink);opacity:.75}
+.counter-cap{font-family:"Caveat",cursive;font-size:22px;color:var(--soft);margin:10px 0 0}
+
+/* details card: like a printed card insert */
+.card{
+  margin:44px 18px 0;background:var(--paper);border-radius:2px;
+  padding:30px 24px 26px;position:relative;
+  box-shadow:0 1px 0 var(--line),0 14px 30px -18px rgba(0,0,0,.45);
+  border:1px solid var(--line);
+}
+.card::before{
+  content:"";position:absolute;inset:8px;border:2px double var(--gold);pointer-events:none;
+}
+.card h2{
+  font-family:"Rozha One",Georgia,serif;font-weight:400;font-size:30px;line-height:1.1;
+  margin:0 0 18px;color:var(--green);text-align:center;
+}
+.facts{margin:0;display:grid;gap:16px}
+.fact{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.fact svg{width:40px;height:40px}
+.fact dt{font-family:"Caveat",cursive;font-size:21px;color:var(--soft);line-height:1.1}
+.fact dd{margin:0;font-size:20px;line-height:1.35;color:var(--ink)}
+
+/* polaroids */
+.snaps-head{font-family:"Caveat",cursive;font-size:30px;color:var(--ink);text-align:center;margin:56px 0 6px}
+.snaps{
+  display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:16px 28px 26px;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+}
+.snaps::-webkit-scrollbar{display:none}
+.snap{
+  flex:0 0 210px;scroll-snap-align:center;background:#fbf8f2;padding:10px 10px 0;
+  box-shadow:0 10px 22px -10px rgba(0,0,0,.5);border-radius:2px;margin:0;
+}
+.snap:nth-child(odd){transform:rotate(-2.5deg)}
+.snap:nth-child(even){transform:rotate(2deg)}
+.snap svg{display:block;width:100%;height:auto;background:#3a2a22}
+.snap figcaption{font-family:"Caveat",cursive;font-size:22px;color:#2b1712;text-align:center;padding:8px 4px 10px}
+
+/* contact */
+.contact{text-align:center;margin:44px 20px 0}
+.contact p{margin:0 0 16px;font-size:19px}
+.number{font-family:"VT323",ui-monospace,monospace;font-size:34px;color:var(--pink);display:block;margin-bottom:14px;letter-spacing:1px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+  padding:12px 22px;border-radius:999px;font-size:18px;font-weight:500;
+  border:2px solid var(--green);color:var(--green);background:transparent;
+}
+.btn.solid{background:var(--green);color:var(--paper)}
+.btn svg{width:20px;height:20px}
+
+.sign{text-align:center;margin:52px 20px 0;font-family:"Caveat",cursive;font-size:28px;color:var(--soft)}
+.sign strong{display:block;font-family:"Rozha One",Georgia,serif;font-weight:400;font-size:26px;color:var(--ink)}
+
+/* floating tape deck control */
+.deck{
+  position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 44px);z-index:45;
+  width:58px;height:58px;border-radius:50%;border:3px solid var(--gold);
+  background:var(--tape-bg);color:var(--tape-accent);cursor:pointer;
+  display:grid;place-items:center;box-shadow:0 8px 18px rgba(0,0,0,.4);
+}
+.deck svg{width:26px;height:26px}
+.deck[hidden]{display:none}
+
+@media (prefers-reduced-motion:reduce){
+  .grain{animation:none}
+  .spinning .reel{animation:none}
+  .intro{transition:opacity .3s}
+  .intro.gone{transform:none;opacity:0}
+}
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="scan" aria-hidden="true"></div>
+<div class="osd" id="osd" aria-hidden="true">PLAY ►</div>
+<div class="osd-date" aria-hidden="true">DEC.16 2026</div>
+
+<!-- Intro: the cassette -->
+<section class="intro" id="intro" aria-label="Open the invitation">
+  <svg class="cassette" id="cassette" viewBox="0 0 340 220" role="img" aria-label="A cassette tape labelled Aqib ki Dholki">
+    <rect x="4" y="4" width="332" height="212" rx="14" fill="#2a2622" stroke="#4a443d" stroke-width="3"/>
+    <rect x="22" y="20" width="296" height="120" rx="6" fill="#f3e3c2"/>
+    <rect x="22" y="20" width="296" height="22" fill="#c2185b"/>
+    <rect x="22" y="42" width="296" height="10" fill="#e8920f"/>
+    <text x="34" y="37" font-family="VT323, monospace" font-size="18" fill="#f3e3c2">SIDE A   C-90</text>
+    <text x="170" y="82" text-anchor="middle" font-family="Caveat, cursive" font-size="34" font-weight="700" fill="#2b1712">Aqib ki Dholki</text>
+    <line x1="44" y1="92" x2="296" y2="92" stroke="#2b1712" stroke-opacity=".25"/>
+    <rect x="86" y="100" width="168" height="34" rx="17" fill="#15120f"/>
+    <rect x="140" y="106" width="60" height="22" fill="#5a3a22" opacity=".8"/>
+    <g class="reel"><circle cx="110" cy="117" r="13" fill="#f3e3c2"/>
+      <g stroke="#15120f" stroke-width="3"><line x1="110" y1="106" x2="110" y2="128"/><line x1="100.5" y1="111.5" x2="119.5" y2="122.5"/><line x1="100.5" y1="122.5" x2="119.5" y2="111.5"/></g></g>
+    <g class="reel"><circle cx="230" cy="117" r="13" fill="#f3e3c2"/>
+      <g stroke="#15120f" stroke-width="3"><line x1="230" y1="106" x2="230" y2="128"/><line x1="220.5" y1="111.5" x2="239.5" y2="122.5"/><line x1="220.5" y1="122.5" x2="239.5" y2="111.5"/></g></g>
+    <path d="M70 216 L90 160 H250 L270 216 Z" fill="#35302a" stroke="#4a443d" stroke-width="2"/>
+    <circle cx="120" cy="190" r="6" fill="#15120f"/><circle cx="220" cy="190" r="6" fill="#15120f"/>
+    <circle cx="20" cy="20" r="4" fill="#4a443d"/><circle cx="320" cy="20" r="4" fill="#4a443d"/>
+    <circle cx="20" cy="200" r="4" fill="#4a443d"/><circle cx="320" cy="200" r="4" fill="#4a443d"/>
+  </svg>
+  <p class="intro-note">Turn the volume up, this one has a dholak in it.</p>
+  <button class="play-btn" id="playBtn" type="button">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2 L18 10 L4 18 Z" fill="currentColor"/></svg>
+    Press play
+  </button>
+</section>
+
+<main id="main">
+  <!-- jhandiyan bunting -->
+  <svg class="bunting" viewBox="0 0 520 58" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 8 Q130 26 260 10 T520 8" fill="none" stroke="#a8771c" stroke-width="2"/>
+    <g>
+      <polygon points="8,9 36,13 20,46" fill="#c2185b"/>
+      <polygon points="44,14 72,17 56,52" fill="#e8920f"/>
+      <polygon points="80,18 108,20 93,55" fill="#2f5d3a"/>
+      <polygon points="116,20 144,20 130,56" fill="#d9367c"/>
+      <polygon points="152,19 180,18 166,54" fill="#f2c230"/>
+      <polygon points="188,17 216,15 203,51" fill="#2bb6c9"/>
+      <polygon points="224,13 252,11 238,47" fill="#c2185b"/>
+      <polygon points="262,10 290,9 276,45" fill="#e8920f"/>
+      <polygon points="298,9 326,10 312,45" fill="#2f5d3a"/>
+      <polygon points="334,11 362,13 348,48" fill="#d9367c"/>
+      <polygon points="370,14 398,15 384,50" fill="#f2c230"/>
+      <polygon points="406,15 434,14 420,50" fill="#2bb6c9"/>
+      <polygon points="442,13 470,11 456,47" fill="#c2185b"/>
+      <polygon points="478,10 506,8 492,44" fill="#e8920f"/>
+    </g>
+  </svg>
+
+  <header class="opening">
+    <p class="bismillah" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+    <p class="bismillah-en">In the name of Allah, the Most Gracious, the Most Merciful</p>
+  </header>
+
+  <section class="title-block">
+    <p class="invite-line">You’re invited to</p>
+    <h1><span>Aqib</span><span class="ki">ki</span><span>Dholki</span></h1>
+    <p class="lede">An evening of dholak, old songs and family, the way we did it in the 90s. Bring your voice and your clapping hands.</p>
+  </section>
+
+  <section class="counter" aria-label="Time left until the dholki">
+    <div class="counter-face" role="timer" aria-live="off">
+      <div class="digit"><b id="cd-d">000</b><small>days</small></div>
+      <div class="digit"><b id="cd-h">00</b><small>hrs</small></div>
+      <div class="digit"><b id="cd-m">00</b><small>min</small></div>
+      <div class="digit"><b id="cd-s">00</b><small>sec</small></div>
+    </div>
+    <p class="counter-cap" id="cd-cap">until the dholak starts</p>
+  </section>
+
+  <section class="card" aria-labelledby="details-h">
+    <h2 id="details-h">The dholki</h2>
+    <dl class="facts">
+      <div class="fact">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="8" width="30" height="27" rx="3" fill="none" stroke="currentColor" stroke-width="2.5" style="color:var(--green)"/><path d="M5 15 H35" stroke="currentColor" stroke-width="2.5" style="color:var(--green)"/><path d="M13 4 V11 M27 4 V11" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="color:var(--pink)"/><text x="20" y="31" text-anchor="middle" font-size="13" font-family="VT323, monospace" fill="currentColor" style="color:var(--ink)">16</text></svg>
+        <div><dt>Date</dt><dd>Wednesday, 16 December 2026</dd></div>
+      </div>
+      <div class="fact">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 19 L20 7 L34 19" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" style="color:var(--pink)"/><path d="M10 17 V34 H30 V17" fill="none" stroke="currentColor" stroke-width="2.5" style="color:var(--green)"/><rect x="17" y="24" width="6" height="10" fill="currentColor" style="color:var(--marigold)"/></svg>
+        <div><dt>Venue</dt><dd>Aqib’s Home</dd></div>
+      </div>
+      <div class="fact">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="none" stroke="currentColor" stroke-width="2.5" style="color:var(--green)"/><path d="M20 11 V20 L26 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="color:var(--pink)"/></svg>
+        <div><dt>Time</dt><dd>8:00 PM onwards</dd></div>
+      </div>
+      <div class="fact">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="11" width="30" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2.5" style="color:var(--green)"/><circle cx="14" cy="21" r="4" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--pink)"/><circle cx="26" cy="21" r="4" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--pink)"/></svg>
+        <div><dt>Theme</dt><dd>Old 90s ki dholki. Bright colours, gota and glass bangles, and the songs your khala still knows by heart.</dd></div>
+      </div>
+    </dl>
+  </section>
+
+  <h2 class="snaps-head">From the old family album</h2>
+  <div class="snaps" tabindex="0" aria-label="Illustrated snapshots, scroll sideways">
+    <figure class="snap">
+      <svg viewBox="0 0 200 170" aria-hidden="true">
+        <rect width="200" height="170" fill="#5b2a2a"/>
+        <circle cx="160" cy="30" r="40" fill="#e8920f" opacity=".25"/>
+        <!-- dholak -->
+        <path d="M40 70 Q100 56 160 70 L160 120 Q100 134 40 120 Z" fill="#a0522d"/>
+        <path d="M40 70 Q100 56 160 70 L160 82 Q100 70 40 82 Z" fill="#c26a35"/>
+        <ellipse cx="40" cy="95" rx="12" ry="26" fill="#efd9b0" stroke="#3b1f12" stroke-width="2"/>
+        <ellipse cx="160" cy="95" rx="12" ry="26" fill="#efd9b0" stroke="#3b1f12" stroke-width="2"/>
+        <path d="M46 72 L64 118 L82 70 L100 120 L118 70 L136 118 L154 72" fill="none" stroke="#f2c230" stroke-width="2.5"/>
+        <!-- spoon -->
+        <g transform="rotate(-28 120 50)"><rect x="80" y="46" width="62" height="5" rx="2.5" fill="#cfd6dc"/><ellipse cx="148" cy="48.5" rx="11" ry="7" fill="#e6ebef"/></g>
+        <circle cx="30" cy="150" r="6" fill="#e8920f"/><circle cx="46" cy="156" r="5" fill="#f2c230"/><circle cx="170" cy="150" r="6" fill="#e8920f"/>
+      </svg>
+      <figcaption>Dholak and the steel spoon</figcaption>
+    </figure>
+    <figure class="snap">
+      <svg viewBox="0 0 200 170" aria-hidden="true">
+        <rect width="200" height="170" fill="#22433a"/>
+        <!-- tape recorder -->
+        <rect x="40" y="38" width="120" height="8" rx="4" fill="#8a8f94"/>
+        <rect x="22" y="48" width="156" height="92" rx="10" fill="#2b2b2b" stroke="#6d6d6d" stroke-width="2"/>
+        <circle cx="54" cy="94" r="24" fill="#1a1a1a"/>
+        <g fill="#555"><circle cx="46" cy="86" r="2"/><circle cx="54" cy="86" r="2"/><circle cx="62" cy="86" r="2"/><circle cx="46" cy="94" r="2"/><circle cx="54" cy="94" r="2"/><circle cx="62" cy="94" r="2"/><circle cx="46" cy="102" r="2"/><circle cx="54" cy="102" r="2"/><circle cx="62" cy="102" r="2"/></g>
+        <circle cx="146" cy="94" r="24" fill="#1a1a1a"/>
+        <g fill="#555"><circle cx="138" cy="86" r="2"/><circle cx="146" cy="86" r="2"/><circle cx="154" cy="86" r="2"/><circle cx="138" cy="94" r="2"/><circle cx="146" cy="94" r="2"/><circle cx="154" cy="94" r="2"/><circle cx="138" cy="102" r="2"/><circle cx="146" cy="102" r="2"/><circle cx="154" cy="102" r="2"/></g>
+        <rect x="82" y="72" width="36" height="28" rx="3" fill="#f3e3c2"/>
+        <rect x="86" y="76" width="28" height="5" fill="#c2185b"/>
+        <circle cx="92" cy="90" r="4" fill="#2b2b2b"/><circle cx="108" cy="90" r="4" fill="#2b2b2b"/>
+        <g fill="#bfbfbf"><rect x="80" y="110" width="8" height="10"/><rect x="92" y="110" width="8" height="10"/><rect x="104" y="110" width="8" height="10" fill="#e8920f"/><rect x="116" y="110" width="8" height="10"/></g>
+      </svg>
+      <figcaption>Chachu’s tape recorder</figcaption>
+    </figure>
+    <figure class="snap">
+      <svg viewBox="0 0 200 170" aria-hidden="true">
+        <rect width="200" height="170" fill="#4a1d3a"/>
+        <!-- mehndi cone -->
+        <g transform="rotate(32 70 80)"><path d="M58 30 L82 30 L70 130 Z" fill="#6b8e23" stroke="#3d5214" stroke-width="2"/><rect x="56" y="24" width="28" height="8" rx="2" fill="#c2185b"/></g>
+        <!-- bangles -->
+        <g fill="none" stroke-width="6">
+          <ellipse cx="135" cy="70" rx="30" ry="11" stroke="#c2185b"/>
+          <ellipse cx="135" cy="84" rx="30" ry="11" stroke="#f2c230"/>
+          <ellipse cx="135" cy="98" rx="30" ry="11" stroke="#2bb6c9"/>
+          <ellipse cx="135" cy="112" rx="30" ry="11" stroke="#d9367c"/>
+          <ellipse cx="135" cy="126" rx="30" ry="11" stroke="#e8920f"/>
+        </g>
+        <g fill="#fff" opacity=".7"><circle cx="112" cy="66" r="1.6"/><circle cx="150" cy="95" r="1.6"/><circle cx="120" cy="122" r="1.6"/></g>
+      </svg>
+      <figcaption>Mehndi cones and choorian</figcaption>
+    </figure>
+    <figure class="snap">
+      <svg viewBox="0 0 200 170" aria-hidden="true">
+        <rect width="200" height="170" fill="#3b2a18"/>
+        <!-- fairy lights -->
+        <path d="M0 24 Q50 44 100 24 T200 24" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+        <g><circle cx="20" cy="31" r="4" fill="#ff5c5c"/><circle cx="45" cy="36" r="4" fill="#f2c230"/><circle cx="70" cy="33" r="4" fill="#5cff8a"/><circle cx="95" cy="25" r="4" fill="#5cc8ff"/><circle cx="120" cy="22" r="4" fill="#ff5c5c"/><circle cx="145" cy="28" r="4" fill="#f2c230"/><circle cx="170" cy="32" r="4" fill="#5cff8a"/><circle cx="192" cy="27" r="4" fill="#5cc8ff"/></g>
+        <!-- marigold garlands -->
+        <g fill="#e8920f">
+          <circle cx="50" cy="60" r="7"/><circle cx="50" cy="74" r="7" fill="#f2b230"/><circle cx="50" cy="88" r="7"/><circle cx="50" cy="102" r="7" fill="#f2b230"/><circle cx="50" cy="116" r="7"/><circle cx="50" cy="130" r="7" fill="#f2b230"/><circle cx="50" cy="144" r="7"/>
+          <circle cx="100" cy="60" r="7" fill="#f2b230"/><circle cx="100" cy="74" r="7"/><circle cx="100" cy="88" r="7" fill="#f2b230"/><circle cx="100" cy="102" r="7"/><circle cx="100" cy="116" r="7" fill="#f2b230"/><circle cx="100" cy="130" r="7"/>
+          <circle cx="150" cy="60" r="7"/><circle cx="150" cy="74" r="7" fill="#f2b230"/><circle cx="150" cy="88" r="7"/><circle cx="150" cy="102" r="7" fill="#f2b230"/><circle cx="150" cy="116" r="7"/><circle cx="150" cy="130" r="7" fill="#f2b230"/><circle cx="150" cy="144" r="7"/>
+        </g>
+        <g fill="#2f5d3a"><circle cx="50" cy="154" r="3"/><circle cx="100" cy="140" r="3"/><circle cx="150" cy="154" r="3"/></g>
+      </svg>
+      <figcaption>Genday ke phool, bijli ki larian</figcaption>
+    </figure>
+  </div>
+
+  <section class="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h" class="snaps-head" style="margin-top:0">Let us know you’re coming</h2>
+    <p>Call or send a WhatsApp message.</p>
+    <span class="number">0306 1411669</span>
+    <div class="btns">
+      <a class="btn solid" href="tel:+923061411669">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+        Call
+      </a>
+      <a class="btn" href="https://wa.me/923061411669?text=Assalam%20o%20Alaikum!%20Coming%20to%20Aqib%20ki%20Dholki%20on%2016%20December." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <p class="sign">With love and a lot of dholak,<strong>Aqib and family</strong></p>
+</main>
+
+<button class="deck" id="deck" type="button" aria-label="Pause music" hidden>
+  <svg id="deckIcon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" fill="currentColor"/><rect x="14" y="5" width="4" height="14" fill="currentColor"/></svg>
+</button>
+
+<script>
+(function(){
+  /* ---------- countdown ---------- */
+  var target = new Date("2026-12-16T20:00:00+05:00").getTime();
+  var el = {d:document.getElementById("cd-d"),h:document.getElementById("cd-h"),m:document.getElementById("cd-m"),s:document.getElementById("cd-s"),cap:document.getElementById("cd-cap")};
+  function pad(n,l){n=String(n);while(n.length<l)n="0"+n;return n}
+  function tick(){
+    var diff = target - Date.now();
+    if(diff <= 0){
+      el.d.textContent="000";el.h.textContent="00";el.m.textContent="00";el.s.textContent="00";
+      el.cap.textContent="The dholak is playing. Come in!";
+      return;
+    }
+    var s=Math.floor(diff/1000);
+    el.d.textContent=pad(Math.floor(s/86400),3);
+    el.h.textContent=pad(Math.floor(s%86400/3600),2);
+    el.m.textContent=pad(Math.floor(s%3600/60),2);
+    el.s.textContent=pad(s%60,2);
+  }
+  tick(); setInterval(tick,1000);
+
+  /* ---------- dholak beat, synthesised live ---------- */
+  var ctx=null, master=null, noiseBuf=null, timer=null, nextTime=0, step=0, playing=false;
+  var STEP=0.15; // one eighth note; dadra 6/8 chaal, the classic dholki walk
+  // Dha Dhin Na | Dha Tin Na
+  var pattern=["DHA","DHIN","NA","DHA","TIN","NA"];
+  var INTRO=12; // two bars of dholak before the harmonium comes in
+  var SA=261.63;
+  // original harmonium tune in Bilawal: [semitones above Sa, length in eighths]
+  var tune=[[0,2],[2,1],[4,2],[5,1],[7,3],[5,1],[4,1],[2,1],[4,2],[7,1],[9,2],[7,1],[4,3],[2,3],
+            [0,2],[2,1],[4,2],[5,1],[7,2],[9,1],[11,2],[12,1],[9,2],[7,1],[5,1],[4,1],[2,1],[0,6]];
+  var tuneMap={}, TUNE_LEN=0;
+  tune.forEach(function(n){ tuneMap[TUNE_LEN]=n; TUNE_LEN+=n[1]; });
+
+  function makeNoise(){
+    var len=ctx.sampleRate*0.5, b=ctx.createBuffer(1,len,ctx.sampleRate), d=b.getChannelData(0);
+    for(var i=0;i<len;i++) d[i]=Math.random()*2-1;
+    return b;
+  }
+  function bass(t,v,rise){ // left hand; "rise" is the palm-pressed ghe that bends upward
+    var o=ctx.createOscillator(), g=ctx.createGain();
+    o.type="sine";
+    if(rise){ o.frequency.setValueAtTime(62,t); o.frequency.linearRampToValueAtTime(94,t+0.25); }
+    else { o.frequency.setValueAtTime(118,t); o.frequency.exponentialRampToValueAtTime(58,t+0.16); }
+    g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.85*v,t+0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+(rise?0.5:0.32));
+    o.connect(g); g.connect(master); o.start(t); o.stop(t+0.55);
+  }
+  function treble(t,v,ring){ // right hand; ring = open tin, otherwise a sharp na
+    var n=ctx.createBufferSource(); n.buffer=noiseBuf;
+    var f=ctx.createBiquadFilter(); f.type="bandpass"; f.frequency.value=3200; f.Q.value=1.2;
+    var g=ctx.createGain(); g.gain.setValueAtTime(0.35*v,t); g.gain.exponentialRampToValueAtTime(0.0001,t+0.03);
+    n.connect(f); f.connect(g); g.connect(master); n.start(t); n.stop(t+0.04);
+    var parts=ring?[620,935,1240]:[790];
+    parts.forEach(function(fq,i){
+      var o=ctx.createOscillator(), og=ctx.createGain();
+      o.type="sine"; o.frequency.value=fq;
+      og.gain.setValueAtTime((ring?0.17:0.24)*v/(i+1),t);
+      og.gain.exponentialRampToValueAtTime(0.0001,t+(ring?0.3:0.09));
+      o.connect(og); og.connect(master); o.start(t); o.stop(t+0.32);
+    });
+  }
+  function spoon(t,v){ // steel spoon on the dholak's wooden shell
+    var n=ctx.createBufferSource(); n.buffer=noiseBuf;
+    var f=ctx.createBiquadFilter(); f.type="highpass"; f.frequency.value=6500;
+    var g=ctx.createGain(); g.gain.setValueAtTime(0.22*v,t); g.gain.exponentialRampToValueAtTime(0.0001,t+0.025);
+    n.connect(f); f.connect(g); g.connect(master); n.start(t); n.stop(t+0.04);
+    [3150,4720].forEach(function(fq){
+      var o=ctx.createOscillator(), og=ctx.createGain();
+      o.type="sine"; o.frequency.value=fq;
+      og.gain.setValueAtTime(0.035*v,t); og.gain.exponentialRampToValueAtTime(0.0001,t+0.06);
+      o.connect(og); og.connect(master); o.start(t); o.stop(t+0.07);
+    });
+  }
+  function reed(freq,t,dur,v){ // harmonium voice
+    var f=ctx.createBiquadFilter(); f.type="lowpass"; f.frequency.value=2200; f.Q.value=0.7;
+    var g=ctx.createGain();
+    var o1=ctx.createOscillator(); o1.type="sawtooth"; o1.frequency.value=freq; o1.detune.value=-5;
+    var o2=ctx.createOscillator(); o2.type="sawtooth"; o2.frequency.value=freq; o2.detune.value=5;
+    var o3=ctx.createOscillator(); o3.type="square"; o3.frequency.value=freq/2;
+    var g3=ctx.createGain(); g3.gain.value=0.3;
+    o1.connect(f); o2.connect(f); o3.connect(g3); g3.connect(f); f.connect(g); g.connect(master);
+    g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(0.08*v,t+0.04);
+    g.gain.setValueAtTime(0.08*v,t+Math.max(0.05,dur-0.04)); g.gain.linearRampToValueAtTime(0.0001,t+dur+0.07);
+    [o1,o2,o3].forEach(function(o){ o.start(t); o.stop(t+dur+0.1); });
+  }
+  function startDrone(){ // low Sa and Pa held under everything, with a gentle bellows pulse
+    var f=ctx.createBiquadFilter(); f.type="lowpass"; f.frequency.value=900;
+    var dg=ctx.createGain(); dg.gain.value=0.0001;
+    [SA/2, SA/2*Math.pow(2,7/12)].forEach(function(fq){
+      var o=ctx.createOscillator(); o.type="sawtooth"; o.frequency.value=fq; o.connect(f); o.start();
+    });
+    f.connect(dg); dg.connect(master);
+    dg.gain.linearRampToValueAtTime(0.03,ctx.currentTime+2);
+    var lfo=ctx.createOscillator(), lg=ctx.createGain();
+    lfo.frequency.value=4.5; lg.gain.value=0.006; lfo.connect(lg); lg.connect(dg.gain); lfo.start();
+  }
+  function clap(t,v){
+    for(var k=0;k<3;k++){
+      var tt=t+k*0.011, n=ctx.createBufferSource(); n.buffer=noiseBuf;
+      var f=ctx.createBiquadFilter(); f.type="bandpass"; f.frequency.value=1200; f.Q.value=0.9;
+      var g=ctx.createGain(); g.gain.setValueAtTime(0.28*v,tt); g.gain.exponentialRampToValueAtTime(0.0001,tt+0.07);
+      n.connect(f); f.connect(g); g.connect(master); n.start(tt); n.stop(tt+0.08);
+    }
+  }
+  function hit(name,t,bar,pos){
+    var h=0.85+Math.random()*0.15; // human feel
+    if(name==="DHA"){bass(t,h,false);treble(t,h*0.7,false)}
+    else if(name==="DHIN"){bass(t,h*0.8,true);treble(t,h*0.6,true)}
+    else if(name==="TIN"){treble(t,h*0.7,true)}
+    else {treble(t,h,false)} // NA
+    spoon(t+0.002,(pos===0||pos===3?1:0.55)*h);
+    if(bar>=4 && (pos===0||pos===3)) clap(t+0.004,0.7*h); // the aunties join in
+  }
+  function scheduler(){
+    while(nextTime < ctx.currentTime+0.12){
+      var pos=step%6, bar=Math.floor(step/6);
+      var swing=(pos===1||pos===4)?STEP*0.06:0;
+      hit(pattern[pos], nextTime+swing, bar, pos);
+      if(step>=INTRO){
+        var n=tuneMap[(step-INTRO)%TUNE_LEN];
+        if(n) reed(SA*Math.pow(2,n[0]/12), nextTime, n[1]*STEP*0.96, 1);
+      }
+      if(step%48===47){ treble(nextTime+STEP*0.33,0.8,false); treble(nextTime+STEP*0.66,0.65,false) } // little fill
+      nextTime+=STEP; step++;
+    }
+  }
+  function startMusic(){
+    try{
+      if(!ctx){
+        var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+        ctx=new AC();
+        var comp=ctx.createDynamicsCompressor(); comp.threshold.value=-14; comp.ratio.value=4;
+        master=ctx.createGain(); master.gain.value=0.7;
+        master.connect(comp); comp.connect(ctx.destination);
+        noiseBuf=makeNoise();
+        startDrone();
+      }
+      ctx.resume();
+      nextTime=ctx.currentTime+0.08;
+      if(!timer) timer=setInterval(scheduler,25);
+      playing=true; setDeck();
+    }catch(e){ /* audio is optional; the invitation still works */ }
+  }
+  function pauseMusic(){
+    if(ctx){ ctx.suspend() }
+    if(timer){ clearInterval(timer); timer=null }
+    playing=false; setDeck();
+  }
+
+  /* ---------- controls ---------- */
+  var intro=document.getElementById("intro"), cassette=document.getElementById("cassette"),
+      deck=document.getElementById("deck"), deckIcon=document.getElementById("deckIcon"), osd=document.getElementById("osd");
+  var PAUSE='<rect x="6" y="5" width="4" height="14" fill="currentColor"/><rect x="14" y="5" width="4" height="14" fill="currentColor"/>';
+  var PLAY='<path d="M7 4 L20 12 L7 20 Z" fill="currentColor"/>';
+  function setDeck(){
+    deckIcon.innerHTML = playing ? PAUSE : PLAY;
+    deck.setAttribute("aria-label", playing ? "Pause music" : "Play music");
+    osd.textContent = playing ? "PLAY ►" : "PAUSE ❚❚";
+  }
+  document.getElementById("playBtn").addEventListener("click",function(){
+    cassette.classList.add("spinning");
+    startMusic();
+    setTimeout(function(){
+      intro.classList.add("gone");
+      deck.hidden=false;
+      document.getElementById("main").focus && window.scrollTo(0,0);
+    },650);
+    setTimeout(function(){ intro.style.display="none" },1600);
+  });
+  deck.addEventListener("click",function(){ playing ? pauseMusic() : startMusic() });
+  document.addEventListener("visibilitychange",function(){ if(document.hidden && playing) pauseMusic() });
+})();
+</script>
+</body>
+</html>
