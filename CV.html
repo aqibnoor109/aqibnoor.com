@@ -146,6 +146,10 @@ section{padding:clamp(48px,7vw,84px) 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
 .chips li{font-size:.84rem;line-height:1.35;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg2)}
 .chips li.mine{border-color:var(--cyan);color:var(--cyan)}
+.chips a,.emp b a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.chips a:hover,.emp b a:hover{color:var(--cyan);text-decoration-color:var(--cyan)}
+.chips.markets{margin:0 0 28px}
+.chips.markets li{background:transparent;border-color:var(--violet);color:var(--ink)}
 .ind-note{color:var(--muted);font-size:.86rem;margin-top:16px}
 .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
 .svc{padding:22px}
@@ -214,10 +218,10 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:.86rem}
       <p>Big 4 audit, an international audit network, a regional real estate and classifieds group, and a cross-border AI marketplace.</p>
     </div>
     <div class="employers">
-      <div class="emp panel"><b>Future Living, Eazli</b><span>AI-based real estate marketplace, KSA and UAE</span><em>Financial Controller</em></div>
-      <div class="emp panel"><b>EY</b><span>Ernst &amp; Young, Big 4 audit and assurance, Jeddah</span><em>Audit Supervisor</em></div>
-      <div class="emp panel"><b>Dubizzle Group</b><span>Zameen Developments (ex-EMPG), real estate development</span><em>Manager Finance</em></div>
-      <div class="emp panel"><b>Nexia International</b><span>Riaz Ahmad &amp; Company (RACO), audit and assurance</span><em>Audit Senior Associate</em></div>
+      <div class="emp panel"><b><a href="https://eazli.com" target="_blank" rel="noopener">Future Living, Eazli</a></b><span>AI-based real estate marketplace, KSA and UAE</span><em>Financial Controller</em></div>
+      <div class="emp panel"><b><a href="https://www.ey.com" target="_blank" rel="noopener">EY</a></b><span>Ernst &amp; Young, Big 4 audit and assurance, Jeddah</span><em>Audit Supervisor</em></div>
+      <div class="emp panel"><b><a href="https://www.dubizzlegroup.com" target="_blank" rel="noopener">Dubizzle Group</a></b><span>Zameen Developments (ex-EMPG), real estate development</span><em>Manager Finance</em></div>
+      <div class="emp panel"><b><a href="https://www.racopk.com" target="_blank" rel="noopener">Nexia International</a></b><span>Riaz Ahmad &amp; Company (RACO), audit and assurance</span><em>Audit Senior Associate</em></div>
     </div>
   </div>
 </section>
@@ -226,25 +230,28 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:.86rem}
   <div class="wrap">
     <div class="sec-head">
       <h2>Industries and companies</h2>
-      <p>Organisations I have audited, reported for or worked in, across Saudi Arabia, the UAE and Pakistan.</p>
+      <p>Organisations I have audited, reported for or worked in, with work delivered for clients in the United States, Canada, Ireland and wider Europe, the UAE, Saudi Arabia and Pakistan.</p>
     </div>
     <div class="ind-stats">
       <div><b>33</b>organisations</div>
       <div><b>9</b>industries</div>
-      <div><b>3</b>countries</div>
+      <div><b>7</b>markets served</div>
     </div>
+    <ul class="chips markets" aria-label="Markets served">
+      <li>United States</li><li>Canada</li><li>Ireland</li><li>Europe</li><li>United Arab Emirates</li><li>Saudi Arabia</li><li>Pakistan</li>
+    </ul>
     <div class="ind-grid">
-      <div class="ind panel"><div class="ind-top"><h3>Real estate and construction</h3><span class="n">8</span></div><ul class="chips"><li class="mine">Future Living, Eazli</li><li class="mine">Zameen Developments, Dubizzle Group</li><li>Masharef International</li><li>Kinan International Real Estate Development Group</li><li>Kinan Al Tameer</li><li>Kinan Al Omran</li><li>Diyar Al Mashriq Real Estate Development</li><li>National Airport Development Company (Nesma Group)</li></ul></div>
-      <div class="ind panel"><div class="ind-top"><h3>Manufacturing and processing</h3><span class="n">8</span></div><ul class="chips"><li>Crescent Bahuman</li><li>Sapphire Textile Mills, Denim Unit</li><li>U.S. Denim Mills</li><li>Three Stars Hosiery Mills</li><li>Active Apparels International</li><li>Nesma Orbit (Nesma Group)</li><li>Reza Food (McDonald’s Jeddah)</li><li>Italian Textiles Trading Company</li></ul></div>
-      <div class="ind panel"><div class="ind-top"><h3>Banking</h3><span class="n">2</span></div><ul class="chips"><li>Saudi National Bank (SNB)</li><li>Bank of Kuwait, KSA operations</li></ul></div>
-      <div class="ind panel"><div class="ind-top"><h3>Power and oil marketing</h3><span class="n">3</span></div><ul class="chips"><li>Pakgen Power, turnover over US$99m</li><li>Lalpir Power, over US$66m</li><li>Hi-Tech Lubricants, over US$78m</li></ul></div>
-      <div class="ind panel"><div class="ind-top"><h3>Trading and automotive</h3><span class="n">4</span></div><ul class="chips"><li>Mansour Al Mosaid Company (MAMCO)</li><li>Sanabel Modern Motors (Nagi Group)</li><li>Reza Investments</li><li>Manma Trading (Nesma Group)</li></ul></div>
-      <div class="ind panel"><div class="ind-top"><h3>Footwear and rubber</h3><span class="n">2</span></div><ul class="chips"><li>Servis Industries, turnover over US$209m</li><li>Service Global Footwear</li></ul></div>
-      <div class="ind panel"><div class="ind-top"><h3>Hospitality and entertainment</h3><span class="n">2</span></div><ul class="chips"><li>Namariq Arabian Services (Nagi Group)</li><li>Sarab Company (Nesma Group)</li></ul></div>
+      <div class="ind panel"><div class="ind-top"><h3>Real estate and construction</h3><span class="n">8</span></div><ul class="chips"><li class="mine"><a href="https://eazli.com" target="_blank" rel="noopener">Future Living, Eazli</a></li><li class="mine"><a href="https://www.zameen.com" target="_blank" rel="noopener">Zameen Developments, Dubizzle Group</a></li><li><a href="https://www.kinan.com.sa" target="_blank" rel="noopener">Masharef International</a></li><li><a href="https://www.kinan.com.sa" target="_blank" rel="noopener">Kinan International Real Estate Development Group</a></li><li><a href="https://www.kinan.com.sa" target="_blank" rel="noopener">Kinan Al Tameer</a></li><li><a href="https://www.kinan.com.sa" target="_blank" rel="noopener">Kinan Al Omran</a></li><li>Diyar Al Mashriq Real Estate Development</li><li><a href="https://www.nesma.com" target="_blank" rel="noopener">National Airport Development Company (Nesma Group)</a></li></ul></div>
+      <div class="ind panel"><div class="ind-top"><h3>Manufacturing and processing</h3><span class="n">8</span></div><ul class="chips"><li><a href="https://www.crescentbahuman.com" target="_blank" rel="noopener">Crescent Bahuman</a></li><li><a href="https://www.sapphire.com.pk" target="_blank" rel="noopener">Sapphire Textile Mills, Denim Unit</a></li><li><a href="https://usgroup.org" target="_blank" rel="noopener">U.S. Denim Mills</a></li><li>Three Stars Hosiery Mills</li><li>Active Apparels International</li><li><a href="https://www.nesma.com" target="_blank" rel="noopener">Nesma Orbit (Nesma Group)</a></li><li><a href="https://www.mcdonalds.com/sa/en-sa/jeddah/ourcompany.html" target="_blank" rel="noopener">Reza Food (McDonald’s Jeddah)</a></li><li>Italian Textiles Trading Company</li></ul></div>
+      <div class="ind panel"><div class="ind-top"><h3>Banking</h3><span class="n">2</span></div><ul class="chips"><li><a href="https://www.alahli.com" target="_blank" rel="noopener">Saudi National Bank (SNB)</a></li><li>Bank of Kuwait, KSA operations</li></ul></div>
+      <div class="ind panel"><div class="ind-top"><h3>Power and oil marketing</h3><span class="n">3</span></div><ul class="chips"><li><a href="https://www.pakgenpower.com" target="_blank" rel="noopener">Pakgen Power</a></li><li><a href="https://www.lalpir.com" target="_blank" rel="noopener">Lalpir Power</a></li><li><a href="https://hitechlubricants.com" target="_blank" rel="noopener">Hi-Tech Lubricants</a></li></ul></div>
+      <div class="ind panel"><div class="ind-top"><h3>Trading and automotive</h3><span class="n">4</span></div><ul class="chips"><li><a href="https://mmgroup.com.sa" target="_blank" rel="noopener">Mansour Al Mosaid Company (MAMCO)</a></li><li>Sanabel Modern Motors (Naghi Group)</li><li>Reza Investments</li><li><a href="https://www.nesma.com" target="_blank" rel="noopener">Manma Trading (Nesma Group)</a></li></ul></div>
+      <div class="ind panel"><div class="ind-top"><h3>Footwear and rubber</h3><span class="n">2</span></div><ul class="chips"><li><a href="https://servisgroup.com" target="_blank" rel="noopener">Servis Industries</a></li><li><a href="https://www.serviceglobalfootwear.com" target="_blank" rel="noopener">Service Global Footwear</a></li></ul></div>
+      <div class="ind panel"><div class="ind-top"><h3>Hospitality and entertainment</h3><span class="n">2</span></div><ul class="chips"><li>Namariq Arabian Services (Naghi Group)</li><li><a href="https://www.nesma.com" target="_blank" rel="noopener">Sarab Company (Nesma Group)</a></li></ul></div>
       <div class="ind panel"><div class="ind-top"><h3>Agriculture</h3><span class="n">2</span></div><ul class="chips"><li>Bahera</li><li>Agro Tractors</li></ul></div>
-      <div class="ind panel"><div class="ind-top"><h3>Public sector and development</h3><span class="n">2</span></div><ul class="chips"><li>Technical Education and Vocational Training Authority (TEVTA)</li><li>CSC Empowerment and Inclusion Programme</li></ul></div>
+      <div class="ind panel"><div class="ind-top"><h3>Public sector and development</h3><span class="n">2</span></div><ul class="chips"><li><a href="https://www.tevta.gop.pk" target="_blank" rel="noopener">Technical Education and Vocational Training Authority (TEVTA)</a></li><li>CSC Empowerment and Inclusion Programme</li></ul></div>
     </div>
-    <p class="ind-note">Highlighted names are employers; the rest are audit and advisory engagements.</p>
+    <p class="ind-note">Highlighted names are employers; the rest are audit and advisory engagements. Underlined names open the company’s website.</p>
   </div>
 </section>
 
@@ -266,7 +273,7 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:.86rem}
   <div class="wrap">
     <div class="sec-head">
       <h2>Freelance and advisory services</h2>
-      <p>Project work I take on alongside my role, for businesses that need finance systems set up, cleaned up or automated.</p>
+      <p>Former Top Rated freelancer on Upwork, delivering finance systems projects for clients in the United States, Canada, Ireland, Europe and the Gulf.</p>
     </div>
     <div class="services">
       <div class="svc panel"><h3>ERP implementation</h3><p>Chart of accounts design, module setup, approval workflows and go-live support, drawing on ERP rollouts at group level and QuickBooks ProAdvisor certification.</p></div>
@@ -350,7 +357,7 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:.86rem}
       <div class="qual panel"><h3>ACCA</h3><p>Association of Chartered Certified Accountants</p><p class="state">Qualified member</p></div>
       <div class="qual panel"><h3>ACA, ICAP</h3><p>Institute of Chartered Accountants of Pakistan; CAF passed 2017</p><p class="state">In process</p></div>
     </div>
-    <p class="extras">BS (Hons) Accounting and Finance, University of Lahore. QuickBooks Certified ProAdvisor, top-rated freelancer and Excel VBA developer who builds his own reconciliation and reporting automation.</p>
+    <p class="extras">BS (Hons) Accounting and Finance, University of Lahore. QuickBooks Certified ProAdvisor, former Top Rated freelancer on Upwork and Excel VBA developer who builds his own reconciliation and reporting automation.</p>
   </div>
 </section>
 
