@@ -121,7 +121,7 @@ section{padding:clamp(48px,7vw,84px) 0}
 .exposure dd{margin:0;color:var(--muted);font-size:.93rem}
 
 /* Qualifications */
-.quals{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.quals{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .qual{padding:22px 24px;position:relative;overflow:hidden}
 .qual::after{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--violet))}
 .qual h3{font-size:1.2rem}
@@ -156,6 +156,23 @@ section{padding:clamp(48px,7vw,84px) 0}
 .svc h3{font-size:.98rem;margin-bottom:.6rem;padding-left:12px;border-left:2px solid var(--violet)}
 .svc p{font-size:.92rem;color:var(--muted);margin:0}
 @media (max-width:900px){.ind-grid{grid-template-columns:1fr}}
+
+/* Feedback marquee */
+.fb-head-link{font-weight:500}
+.marquee{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);padding:6px 0}
+.fb-track{display:flex;gap:16px;width:max-content}
+.fb{width:340px;flex:0 0 auto;padding:22px 22px 18px;display:flex;flex-direction:column;gap:12px}
+.fb-stars{color:#F5A524;letter-spacing:2px;font-size:.95rem}
+.fb-stars span{color:var(--muted);letter-spacing:0;margin-left:6px;font-size:.85rem}
+.fb blockquote{margin:0;font-size:.95rem;line-height:1.6;flex:1}
+.fb-meta{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.fb-meta b{display:block;color:var(--ink);font-weight:500;font-size:.86rem}
+@media (prefers-reduced-motion:no-preference){
+  .fb-track{animation:fbscroll 70s linear infinite}
+  .marquee:hover .fb-track,.marquee:focus-within .fb-track{animation-play-state:paused}
+  @keyframes fbscroll{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+}
+@media (prefers-reduced-motion:reduce){.marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
 
 /* Contact */
 .contact .panel{padding:clamp(28px,5vw,52px);background:linear-gradient(135deg,var(--panel),var(--bg2))}
@@ -196,8 +213,8 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:.86rem}
         <path class="pulse" d="M128 50 C 210 50, 220 125, 286 125"/>
         <path class="pulse d2" d="M128 125 L 286 125"/>
         <path class="pulse d3" d="M128 200 C 210 200, 220 125, 286 125"/>
-        <g class="node"><rect x="8" y="26" width="120" height="48" rx="10"/><text x="22" y="47">KSA entity</text><text class="sub" x="22" y="63">ZATCA VAT, WHT</text></g>
-        <g class="node"><rect x="8" y="101" width="120" height="48" rx="10"/><text x="22" y="122">UAE entity</text><text class="sub" x="22" y="138">FTA VAT</text></g>
+        <g class="node"><rect x="8" y="26" width="120" height="48" rx="10"/><text x="22" y="47">KSA entity</text><text class="sub" x="22" y="63">ZATCA ITR, VAT, WHT</text></g>
+        <g class="node"><rect x="8" y="101" width="120" height="48" rx="10"/><text x="22" y="122">UAE entity</text><text class="sub" x="22" y="138">FTA CTR, VAT</text></g>
         <g class="node"><rect x="8" y="176" width="120" height="48" rx="10"/><text x="22" y="197">Holding</text><text class="sub" x="22" y="213">Board reporting</text></g>
         <g class="node group"><rect x="286" y="92" width="126" height="66" rx="12"/><text x="300" y="120" style="font-family:Unbounded,system-ui;font-size:13px;font-weight:600">Group</text><text class="sub" x="300" y="140" style="fill:var(--muted)">Consolidated FS</text></g>
       </svg>
@@ -273,7 +290,7 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:.86rem}
   <div class="wrap">
     <div class="sec-head">
       <h2>Freelance and advisory services</h2>
-      <p>Former Top Rated freelancer on Upwork, delivering finance systems projects for clients in the United States, Canada, Ireland, Europe and the Gulf.</p>
+      <p>Former Top Rated freelancer on <a href="https://www.upwork.com/freelancers/~01a04a6ba50efc8406" target="_blank" rel="noopener">Upwork</a>, delivering finance systems projects for clients in the United States, Canada, Ireland, Europe and the Gulf.</p>
     </div>
     <div class="services">
       <div class="svc panel"><h3>ERP implementation</h3><p>Chart of accounts design, module setup, approval workflows and go-live support, drawing on ERP rollouts at group level and QuickBooks ProAdvisor certification.</p></div>
@@ -281,6 +298,29 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:.86rem}
       <div class="svc panel"><h3>Automation</h3><p>Excel VBA macros, Power Query and workflow automation for bank reconciliations, invoicing and recurring reports, cutting hours of manual work each month.</p></div>
       <div class="svc panel"><h3>Data analysis</h3><p>Management dashboards, variance analysis, budgets and forecasts that turn ledger data into decisions for owners and boards.</p></div>
       <div class="svc panel"><h3>Group audits</h3><p>Planning and coordinating multi-entity group audits under IFRS, from component scoping to consolidation review and auditor liaison.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="feedback">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Client feedback</h2>
+      <p>Five-star reviews from bookkeeping, QuickBooks, IFRS and tax engagements on <a class="fb-head-link" href="https://www.upwork.com/freelancers/~01a04a6ba50efc8406" target="_blank" rel="noopener">Upwork</a>. Hover to pause.</p>
+    </div>
+  </div>
+  <div class="marquee" aria-label="Client reviews">
+    <div class="fb-track" id="fbTrack">
+      <article class="fb panel"><div class="fb-stars" aria-label="5 out of 5">★★★★★<span>5.0</span></div><blockquote>“I recommend Muhammad Aqib for your QuickBooks and accounting help. Extremely knowledgeable and experience with QuickBooks, easy communication and fast worker.”</blockquote><div class="fb-meta"><b>QuickBooks and Accounting Setup</b>Jul to Aug 2022</div></article>
+      <article class="fb panel"><div class="fb-stars" aria-label="5 out of 5">★★★★★<span>5.0</span></div><blockquote>“We have worked with Aqib for quite some time now and he has been invaluable to our accounting procedures. Couldn’t recommend him more.”</blockquote><div class="fb-meta"><b>Bookkeeping and Accounting</b>May 2026</div></article>
+      <article class="fb panel"><div class="fb-stars" aria-label="5 out of 5">★★★★★<span>5.0</span></div><blockquote>“Aqib is truly world class talent. As well as getting the job done, you learn immensely. I will recommend 1000%.”</blockquote><div class="fb-meta"><b>Calculation of tax and adjustments</b>Nov 2024</div></article>
+      <article class="fb panel"><div class="fb-stars" aria-label="5 out of 5">★★★★★<span>5.0</span></div><blockquote>“Aqib did great work, we got our extremely disorganized and unreconciled books done in a little over 24 hours with a few of those hours together on Zoom.”</blockquote><div class="fb-meta"><b>QuickBooks help with bookkeeping</b>Apr 2023</div></article>
+      <article class="fb panel"><div class="fb-stars" aria-label="5 out of 5">★★★★★<span>5.0</span></div><blockquote>“Great work. Demonstrates strong knowledge of most recent IFRS in financial statement preparation.”</blockquote><div class="fb-meta"><b>Financial statements for an SME from bank statements</b>Mar 2025</div></article>
+      <article class="fb panel"><div class="fb-stars" aria-label="5 out of 5">★★★★★<span>5.0</span></div><blockquote>“Aqib is amazing! I am very happy we found him. We had a sudden change in our bookkeeper role and Aqib has stepped in and his knowledge and expertise has been a blessing to our organization.”</blockquote><div class="fb-meta"><b>Bookkeeping and Accounting</b>Sep 2023</div></article>
+      <article class="fb panel"><div class="fb-stars" aria-label="5 out of 5">★★★★★<span>5.0</span></div><blockquote>“Aqib is great to work with, extremely knowledgeable about bookkeeping and accounting and QuickBooks. Really takes the stress out of things working with him.”</blockquote><div class="fb-meta"><b>Fixing ledgers for 2 properties in QuickBooks</b>May 2023</div></article>
+      <article class="fb panel"><div class="fb-stars" aria-label="5 out of 5">★★★★★<span>5.0</span></div><blockquote>“Aqib helps us resolve issues with our accounts and accounting related issues in a professional manner. He is available when needed. He is knowledgeable, and reliable.”</blockquote><div class="fb-meta"><b>Bookkeeping and Accounting</b>Apr 2025</div></article>
+      <article class="fb panel"><div class="fb-stars" aria-label="5 out of 5">★★★★★<span>5.0</span></div><blockquote>“Highly recommend for any financial and accounting needs. He has helped me clean out QBs in a fast and efficient manner. He explains clearly what needs to be done.”</blockquote><div class="fb-meta"><b>QuickBooks cleanup</b>May 2023</div></article>
+      <article class="fb panel"><div class="fb-stars" aria-label="5 out of 5">★★★★★<span>5.0</span></div><blockquote>“Working with Aqib is great. His expertise in accounting and QuickBooks has helped us significantly. He is timely, kind and easy to get along with.”</blockquote><div class="fb-meta"><b>Bookkeeping and Accounting</b>Mar 2024</div></article>
     </div>
   </div>
 </section>
@@ -354,10 +394,11 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:.86rem}
     </div>
     <div class="quals">
       <div class="qual panel"><h3>SOCPA</h3><p>Saudi Organization for Chartered and Professional Accountants</p><p class="state">Member</p></div>
-      <div class="qual panel"><h3>ACCA</h3><p>Association of Chartered Certified Accountants</p><p class="state">Qualified member</p></div>
+      <div class="qual panel"><h3>ACCA</h3><p>Association of Chartered Certified Accountants - UK</p><p class="state">Qualified member</p></div>
       <div class="qual panel"><h3>ACA, ICAP</h3><p>Institute of Chartered Accountants of Pakistan; CAF passed 2017</p><p class="state">In process</p></div>
+      <div class="qual panel"><h3>BS (Hons)</h3><p>Accounting and Finance, University of Lahore</p><p class="state">Graduated</p></div>
     </div>
-    <p class="extras">BS (Hons) Accounting and Finance, University of Lahore. QuickBooks Certified ProAdvisor, former Top Rated freelancer on Upwork and Excel VBA developer who builds his own reconciliation and reporting automation.</p>
+    <p class="extras">QuickBooks Certified ProAdvisor, former Top Rated freelancer on <a href="https://www.upwork.com/freelancers/~01a04a6ba50efc8406" target="_blank" rel="noopener">Upwork</a> and Excel VBA developer who builds his own reconciliation and reporting automation.</p>
   </div>
 </section>
 
@@ -379,6 +420,14 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:.86rem}
 <footer><div class="wrap">Muhammad Aqib, Jeddah, Saudi Arabia.</div></footer>
 
 <script>
+(function(){
+  try{
+    var t=document.getElementById("fbTrack");
+    if(t && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      Array.prototype.slice.call(t.children).forEach(function(c){var k=c.cloneNode(true);k.setAttribute("aria-hidden","true");t.appendChild(k);});
+    }
+  }catch(e){}
+})();
 (function(){
   try{
     var start=new Date(2017,6,1), now=new Date();
