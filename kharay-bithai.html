@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="Aqib’s Kharay Bithai">
+<meta property="og:description" content="Friday 18 December 2026, 8:00 pm at Aqib’s home.">
+<meta name="description" content="Friday 18 December 2026, 8:00 pm at Aqib’s home.">
+<title>Kharay Bithai at Aqib’s home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Noto+Nastaliq+Urdu:wght@500;700&family=Amiri&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky-top:#2D2F6B; --sky-mid:#6B4A86; --sky-low:#E59A7A;
+  --moon:#FFF1C9; --star:#FFF6DD; --floor:#5A3E5E; --floor2:#4A3250;
+  --cloth:#B3243B; --cloth2:#8E1A2E; --pole:#8A5A2B;
+  --wicker:#C89A5B; --wicker-line:#8E6534; --flame:#F7B731; --diya:#B5652E; --petal:#F39C2D;
+  --bg:#F6EFF3; --surface:#FFFAFC; --ink:#2A2348; --ink-soft:#5F5878;
+  --accent:#A12C3E; --gold:#B07F22; --line:#E2CFD8;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --sky-top:#0E1030; --sky-mid:#33244F; --sky-low:#A3505A;
+    --floor:#2A1F3A; --floor2:#20182E;
+    --bg:#120F26; --surface:#1C1838; --ink:#F2E8DA; --ink-soft:#BCB2CC;
+    --accent:#F1879A; --gold:#E3BA5E; --line:#3A3460;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --sky-top:#0E1030; --sky-mid:#33244F; --sky-low:#A3505A;
+  --floor:#2A1F3A; --floor2:#20182E;
+  --bg:#120F26; --surface:#1C1838; --ink:#F2E8DA; --ink-soft:#BCB2CC;
+  --accent:#F1879A; --gold:#E3BA5E; --line:#3A3460;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Alegreya",Georgia,"Times New Roman",serif;
+  font-size:1.125rem;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+main{max-width:460px;margin:0 auto;padding:1.5rem 1.25rem 5rem;text-align:center}
+
+.bismillah{font-family:"Amiri","Noto Naskh Arabic",serif;font-size:1.35rem;color:var(--gold);margin:.5rem 0 1rem;direction:rtl}
+
+/* Hero */
+.hero{position:relative;margin:0 auto;width:100%;max-width:340px}
+.hero button{all:unset;display:block;width:100%;cursor:pointer;border-radius:50% 50% 8px 8px / 30% 30% 8px 8px}
+.hero button:focus-visible{outline:3px solid var(--accent);outline-offset:6px}
+.hero svg{display:block;width:100%;height:auto}
+.hero svg *{transform-box:fill-box}
+#moon{transform:translateY(60px);opacity:.3;transition:transform 3s cubic-bezier(.2,.7,.2,1),opacity 2s ease}
+.star{opacity:.25;transition:opacity 1.5s ease}
+.flame{transform-origin:50% 100%;opacity:.35;transition:opacity 1s ease}
+.petal{opacity:0}
+.open #moon{transform:translateY(0);opacity:1}
+.open .star{opacity:1;animation:twinkle 2.8s ease-in-out infinite}
+.open .star:nth-of-type(2n){animation-delay:.9s}
+.open .star:nth-of-type(3n){animation-delay:1.7s}
+.open .flame{opacity:1;animation:flicker 1.4s ease-in-out infinite alternate}
+.open .flame.b{animation-delay:.5s}
+.open .petal{animation:fall 4.5s linear infinite}
+.open .petal:nth-of-type(2){animation-delay:.8s}
+.open .petal:nth-of-type(3){animation-delay:1.6s}
+.open .petal:nth-of-type(4){animation-delay:2.4s}
+.open .petal:nth-of-type(5){animation-delay:3.2s}
+.open .petal:nth-of-type(6){animation-delay:3.9s}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes flicker{0%{transform:scale(1,1)}50%{transform:scale(.88,1.12)}100%{transform:scale(1.06,.94)}}
+@keyframes fall{
+  0%{transform:translateY(0) rotate(0);opacity:0}
+  10%{opacity:1}
+  90%{opacity:1}
+  100%{transform:translateY(150px) rotate(220deg);opacity:0}
+}
+.hint{font-style:italic;color:var(--ink-soft);font-size:1rem;margin:.75rem 0 0;transition:opacity .6s}
+.open .hint{opacity:0}
+
+.urdu{font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;font-size:3.2rem;line-height:2;color:var(--accent);margin:1.25rem 0 0;direction:rtl}
+h1{font-weight:500;font-style:italic;font-size:1.6rem;line-height:1.3;margin:0 0 1.25rem}
+.invite-copy{max-width:34ch;margin:0 auto}
+.groom{margin:1.75rem 0 .5rem}
+.groom .name{display:block;font-size:2.3rem;font-weight:700;line-height:1.15;letter-spacing:.01em}
+.groom .sub{display:block;font-style:italic;color:var(--ink-soft);font-size:1.05rem;margin-top:.5rem}
+.groom .bride{color:var(--gold);font-style:normal;font-weight:500}
+
+.divider{display:block;width:120px;height:20px;margin:2.25rem auto}
+
+h2{font-weight:500;font-size:1.45rem;margin:0 0 1.25rem}
+
+/* Evening card */
+.evening{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:120px 120px 14px 14px;padding:2.25rem 1.25rem 1.4rem;margin-top:2rem;
+}
+.evening .day{font-style:italic;color:var(--ink-soft);margin:0}
+.evening .date{font-size:1.5rem;font-weight:700;margin:.1rem 0 .25rem;line-height:1.25}
+.evening .time{font-size:2.6rem;line-height:1.1;color:var(--accent);margin:.25rem 0 .9rem;font-variant-numeric:lining-nums}
+.evening .time small{font-size:1.1rem;color:var(--ink-soft);margin-left:.2rem}
+.cal{display:inline-block;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold);padding:.25rem 0;font-size:1rem}
+.cal:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+
+/* Countdown */
+.countdown{margin-top:2.25rem}
+.countdown p{margin:0 0 .6rem;color:var(--ink-soft);font-style:italic}
+.clock{display:flex;justify-content:center;gap:1.1rem}
+.clock div{min-width:3.6rem}
+.clock b{display:block;font-size:2.2rem;font-weight:500;line-height:1;font-variant-numeric:tabular-nums lining-nums}
+.clock span{font-size:.9rem;color:var(--ink-soft)}
+
+.venue .place{font-size:1.6rem;font-weight:700;margin:0}
+.venue p{margin:.25rem 0}
+
+.closing{margin-top:2.5rem}
+.closing p{margin:.2rem 0}
+.closing .sign{font-style:italic;font-size:1.35rem;color:var(--accent)}
+
+/* Music toggle */
+.music{
+  position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));
+  width:52px;height:52px;border-radius:50%;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font-size:1.4rem;cursor:pointer;
+  display:grid;place-items:center;box-shadow:0 4px 14px rgba(42,35,72,.22);
+}
+.music:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.music[aria-pressed="true"]{color:var(--accent)}
+
+@media (prefers-reduced-motion: reduce){
+  #moon,.star,.flame{transition:none}
+  .open .star,.open .flame{animation:none}
+  .open .petal{animation:none;opacity:0}
+}
+</style>
+</head>
+<body>
+<main>
+  <p class="bismillah" lang="ar">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+
+  <div class="hero" id="hero">
+    <button id="opener" aria-label="Open the invitation and play music">
+      <svg viewBox="0 0 300 360" role="img" aria-label="An evening sky with a crescent moon over a red canopy, a woven khara seat beneath it and two lit diyas">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" style="stop-color:var(--sky-top)"/>
+            <stop offset=".6" style="stop-color:var(--sky-mid)"/>
+            <stop offset="1" style="stop-color:var(--sky-low)"/>
+          </linearGradient>
+          <clipPath id="arch">
+            <path d="M28 360 V160 C28 100 70 62 118 40 C134 32 144 22 150 8 C156 22 166 32 182 40 C230 62 272 100 272 160 V360 Z"/>
+          </clipPath>
+          <mask id="crescent">
+            <rect x="0" y="0" width="300" height="360" fill="black"/>
+            <circle cx="196" cy="92" r="20" fill="white"/>
+            <circle cx="205" cy="86" r="17" fill="black"/>
+          </mask>
+        </defs>
+        <g clip-path="url(#arch)">
+          <rect x="0" y="0" width="300" height="360" fill="url(#sky)"/>
+          <g style="fill:var(--star)">
+            <circle class="star" cx="92" cy="78" r="1.8"/>
+            <circle class="star" cx="122" cy="58" r="1.3"/>
+            <circle class="star" cx="150" cy="96" r="1.6"/>
+            <circle class="star" cx="70" cy="118" r="1.4"/>
+            <circle class="star" cx="232" cy="128" r="1.5"/>
+            <circle class="star" cx="170" cy="54" r="1.2"/>
+            <circle class="star" cx="246" cy="98" r="1.1"/>
+            <circle class="star" cx="108" cy="122" r="1.1"/>
+          </g>
+          <g id="moon">
+            <rect x="0" y="0" width="300" height="360" mask="url(#crescent)" style="fill:var(--moon)"/>
+          </g>
+
+          <!-- floor -->
+          <path d="M0 286 C80 278 220 278 300 286 V360 H0 Z" style="fill:var(--floor)"/>
+          <ellipse cx="150" cy="318" rx="96" ry="16" style="fill:var(--floor2)"/>
+
+          <!-- poles -->
+          <g style="stroke:var(--pole)" stroke-width="4" stroke-linecap="round">
+            <line x1="62" y1="150" x2="62" y2="306"/>
+            <line x1="238" y1="150" x2="238" y2="306"/>
+          </g>
+          <!-- canopy chadar -->
+          <path d="M58 150 Q150 182 242 150 L242 166 Q150 200 58 166 Z" style="fill:var(--cloth)"/>
+          <path d="M58 166 Q150 200 242 166" fill="none" style="stroke:var(--gold)" stroke-width="2.5"/>
+          <path d="M58 150 Q150 182 242 150" fill="none" style="stroke:var(--cloth2)" stroke-width="2"/>
+          <!-- marigold strings -->
+          <g style="fill:var(--petal)">
+            <circle cx="84" cy="182" r="3.2"/><circle cx="84" cy="190" r="3.2"/><circle cx="84" cy="198" r="3.2"/>
+            <circle cx="117" cy="189" r="3.2"/><circle cx="117" cy="197" r="3.2"/><circle cx="117" cy="205" r="3.2"/><circle cx="117" cy="213" r="3.2"/>
+            <circle cx="183" cy="189" r="3.2"/><circle cx="183" cy="197" r="3.2"/><circle cx="183" cy="205" r="3.2"/><circle cx="183" cy="213" r="3.2"/>
+            <circle cx="216" cy="182" r="3.2"/><circle cx="216" cy="190" r="3.2"/><circle cx="216" cy="198" r="3.2"/>
+          </g>
+
+          <!-- khara, the inverted woven basket -->
+          <path d="M108 306 L192 306 L180 258 L120 258 Z" style="fill:var(--wicker)"/>
+          <g style="stroke:var(--wicker-line)" stroke-width="1.4" fill="none">
+            <path d="M118 266 H182 M115 276 H185 M113 286 H187 M110 296 H190"/>
+            <path d="M132 258 L126 306 M146 258 L144 306 M160 258 L162 306 M174 258 L180 306"/>
+          </g>
+          <rect x="116" y="250" width="68" height="9" rx="3" style="fill:var(--cloth)"/>
+          <rect x="116" y="250" width="68" height="9" rx="3" fill="none" style="stroke:var(--gold)" stroke-width="1.5"/>
+
+          <!-- diyas -->
+          <g>
+            <path d="M74 322 Q86 334 98 322 Z" style="fill:var(--diya)"/>
+            <path class="flame" d="M86 320 C80 312 84 304 86 298 C88 304 92 312 86 320 Z" style="fill:var(--flame)"/>
+            <path d="M202 322 Q214 334 226 322 Z" style="fill:var(--diya)"/>
+            <path class="flame b" d="M214 320 C208 312 212 304 214 298 C216 304 220 312 214 320 Z" style="fill:var(--flame)"/>
+          </g>
+
+          <!-- falling petals -->
+          <g style="fill:var(--petal)">
+            <ellipse class="petal" cx="96" cy="190" rx="3" ry="1.8"/>
+            <ellipse class="petal" cx="138" cy="196" rx="3" ry="1.8"/>
+            <ellipse class="petal" cx="162" cy="194" rx="3" ry="1.8"/>
+            <ellipse class="petal" cx="204" cy="188" rx="3" ry="1.8"/>
+            <ellipse class="petal" cx="122" cy="200" rx="3" ry="1.8"/>
+            <ellipse class="petal" cx="178" cy="200" rx="3" ry="1.8"/>
+          </g>
+        </g>
+        <path d="M28 360 V160 C28 100 70 62 118 40 C134 32 144 22 150 8 C156 22 166 32 182 40 C230 62 272 100 272 160 V360" fill="none" style="stroke:var(--gold)" stroke-width="2.5"/>
+        <path d="M16 360 V156 C16 92 62 50 112 28 C130 20 142 10 150 -4" fill="none" style="stroke:var(--gold)" stroke-width="1" opacity=".6"/>
+        <path d="M284 360 V156 C284 92 238 50 188 28 C170 20 158 10 150 -4" fill="none" style="stroke:var(--gold)" stroke-width="1" opacity=".6"/>
+      </svg>
+    </button>
+    <p class="hint">Tap the khara to begin</p>
+  </div>
+
+  <p class="urdu" lang="ur">کھارے</p>
+  <h1>You’re invited to Aqib’s Kharay Bithai</h1>
+  <p class="invite-copy">The family of Muhammad Aqib warmly invites you to join us at home for an evening of songs, rasam and duas, as we seat our groom on the khara ahead of his wedding.</p>
+
+  <p class="groom">
+    <span class="name">Muhammad Aqib</span>
+    <span class="sub">soon to wed <span class="bride">Ayesha Shahid</span></span>
+  </p>
+
+  <div class="evening">
+    <p class="day">Friday</p>
+    <p class="date">18 December 2026</p>
+    <p class="time">8:00<small>pm</small></p>
+    <a class="cal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Kharay%20Bithai%20at%20Aqib%E2%80%99s%20home&amp;dates=20261218T150000Z/20261218T170000Z&amp;details=Kharay%20Bithai%20of%20Muhammad%20Aqib%20ahead%20of%20his%20wedding%20to%20Ayesha%20Shahid&amp;location=Aqib%E2%80%99s%20home">Add to calendar</a>
+  </div>
+
+  <div class="countdown" aria-live="polite">
+    <p id="cd-label">Until the Kharay Bithai</p>
+    <div class="clock" id="clock">
+      <div><b id="d">0</b><span>days</span></div>
+      <div><b id="h">0</b><span>hours</span></div>
+      <div><b id="m">0</b><span>minutes</span></div>
+      <div><b id="s">0</b><span>seconds</span></div>
+    </div>
+  </div>
+
+  <svg class="divider" viewBox="0 0 120 20" aria-hidden="true"><path d="M0 10 H45 M75 10 H120" style="stroke:var(--gold)" stroke-width="1"/><path d="M60 2 L68 10 L60 18 L52 10 Z" style="fill:var(--gold)"/></svg>
+
+  <section class="venue">
+    <h2>Where</h2>
+    <p class="place">Aqib’s home</p>
+    <p>Bring your voices for the songs and your duas for the groom.</p>
+  </section>
+
+  <div class="closing">
+    <p>With love and duas,</p>
+    <p class="sign">Abdul Shakoor and family</p>
+  </div>
+</main>
+
+<button class="music" id="music" aria-pressed="false" aria-label="Play music">♪</button>
+
+<script>
+(function(){
+  /* Countdown, Pakistan time (UTC+5) */
+  var start=Date.parse("2026-12-18T20:00:00+05:00"), end=start+3*3600e3;
+  var dEl=document.getElementById("d"),hEl=document.getElementById("h"),mEl=document.getElementById("m"),lab=document.getElementById("cd-label"),clock=document.getElementById("clock");
+  function tick(){
+    var now=Date.now();
+    if(now>=end){lab.textContent="Thank you for sharing our evening.";clock.style.display="none";return;}
+    if(now>=start){lab.textContent="The Kharay Bithai is underway now.";clock.style.display="none";return;}
+    var diff=start-now;
+    clock.style.display="";
+    dEl.textContent=Math.floor(diff/864e5);
+    hEl.textContent=Math.floor(diff%864e5/36e5);
+    mEl.textContent=Math.floor(diff%36e5/6e4);
+    document.getElementById("s").textContent=Math.floor(diff%6e4/1e3);
+  }
+  tick();setInterval(tick,1000);
+
+  /* Original festive bhangra-style music: a bright melody, tumbi-like plucks and a dhol chaal beat, made in the browser */
+  var ctx=null,master=null,playing=false,timer=null,nextTime=0,step=0;
+  var C=293.66;
+  var scale={S:1,R:9/8,G:5/4,M:4/3,P:3/2,D:5/3,N:15/8,s:2};
+  var tune=["P","P","D","P","M","G","R","G","P",null,"P","D","s",null,"D","P",
+            "M","G","M","P","G","R","S",null,"R","G","M","G","R","S","N_","S"];
+  var tumbi=[null,"s",null,"s",null,"s","P","s"];
+  function freq(n){ if(n==="N_") return C*scale.N/2; return C*scale[n]; }
+  function pluck(f,t){
+    var o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain();
+    o.type="sawtooth";o.frequency.value=f;o2.type="triangle";o2.frequency.value=f*2;
+    var lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=2400;
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(0.12,t+0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+0.4);
+    o.connect(lp);o2.connect(lp);lp.connect(g);g.connect(master);
+    o.start(t);o2.start(t);o.stop(t+0.45);o2.stop(t+0.45);
+  }
+  function ting(f,t){
+    var o=ctx.createOscillator(),g=ctx.createGain();
+    o.type="square";o.frequency.value=f*2;
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(0.04,t+0.005);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+0.12);
+    o.connect(g);g.connect(master);o.start(t);o.stop(t+0.14);
+  }
+  /* Dhol chaal: B = dagga (bass side), T = tilli (treble side), t = soft tilli */
+  var dholki=["B",null,"t","T","B",null,"T",null,"B","t","T","T","B",null,"T","t"],noise=null,rolled=false;
+  function getNoise(){
+    if(!noise){var len=Math.floor(ctx.sampleRate*0.25);noise=ctx.createBuffer(1,len,ctx.sampleRate);var d=noise.getChannelData(0);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);}
+    return noise;
+  }
+  /* Dagga: deep skin boom with a pitch drop, a body overtone and a felt thump */
+  function boom(t,v){
+    v=v||1;
+    var o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain(),g2=ctx.createGain();
+    o.type="sine";o.frequency.setValueAtTime(115,t);o.frequency.exponentialRampToValueAtTime(42,t+0.35);
+    o2.type="triangle";o2.frequency.setValueAtTime(230,t);o2.frequency.exponentialRampToValueAtTime(88,t+0.25);
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.95*v,t+0.006);g.gain.exponentialRampToValueAtTime(0.0001,t+0.55);
+    g2.gain.setValueAtTime(0.0001,t);g2.gain.exponentialRampToValueAtTime(0.25*v,t+0.006);g2.gain.exponentialRampToValueAtTime(0.0001,t+0.3);
+    o.connect(g);o2.connect(g2);g.connect(master);g2.connect(master);
+    o.start(t);o2.start(t);o.stop(t+0.6);o2.stop(t+0.35);
+    var s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),ng=ctx.createGain();
+    f.type="lowpass";f.frequency.value=380;ng.gain.value=0.5*v;
+    s.buffer=getNoise();s.connect(f);f.connect(ng);ng.connect(master);s.start(t);s.stop(t+0.12);
+  }
+  /* Tilli: the sharp crack of the thin stick on the treble side */
+  function tak(t,v){
+    v=v||1;
+    var o=ctx.createOscillator(),g=ctx.createGain();
+    o.type="triangle";o.frequency.setValueAtTime(760,t);o.frequency.exponentialRampToValueAtTime(480,t+0.07);
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.28*v,t+0.003);g.gain.exponentialRampToValueAtTime(0.0001,t+0.09);
+    o.connect(g);g.connect(master);o.start(t);o.stop(t+0.1);
+    var s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),ng=ctx.createGain();
+    f.type="bandpass";f.frequency.value=3200;f.Q.value=1.8;ng.gain.value=0.55*v;
+    s.buffer=getNoise();s.connect(f);f.connect(ng);ng.connect(master);s.start(t);s.stop(t+0.06);
+  }
+  /* Opening dhol roll: tilli flams building up into a big dagga hit */
+  function roll(t0){
+    for(var i=0;i<14;i++){tak(t0+i*0.085,0.35+i*0.05);}
+    boom(t0+14*0.085,1.1);tak(t0+14*0.085,1);
+    return t0+14*0.085+0.5;
+  }
+  function startDrone(){
+    [C/2,C*3/4,C].forEach(function(f,i){
+      var o=ctx.createOscillator(),g=ctx.createGain(),lfo=ctx.createOscillator(),lg=ctx.createGain();
+      o.type="sine";o.frequency.value=f;g.gain.value=0.05;
+      lfo.frequency.value=0.12+i*0.06;lg.gain.value=0.015;g.gain.value=0.025;
+      lfo.connect(lg);lg.connect(g.gain);o.connect(g);g.connect(master);
+      o.start();lfo.start();
+    });
+  }
+  function schedule(){
+    while(nextTime<ctx.currentTime+0.3){
+      var n=tune[step%tune.length];
+      if(n) pluck(freq(n),nextTime);
+      var b=dholki[step%dholki.length];
+      if(b==="B") boom(nextTime); else if(b==="T") tak(nextTime); else if(b==="t") tak(nextTime,0.45);
+      var tb=tumbi[step%tumbi.length];
+      if(tb) ting(freq(tb),nextTime);
+      nextTime+=0.16;step++;
+    }
+  }
+  var btn=document.getElementById("music");
+  function play(){
+    if(!ctx){
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC) return;
+      ctx=new AC();master=ctx.createGain();master.gain.value=0;
+      var comp=ctx.createDynamicsCompressor();comp.threshold.value=-12;comp.ratio.value=4;
+      master.connect(comp);comp.connect(ctx.destination);
+      startDrone();
+    }
+    ctx.resume();
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setTargetAtTime(0.7,ctx.currentTime,0.8);
+    nextTime=ctx.currentTime+0.4;
+    if(!rolled){rolled=true;nextTime=roll(nextTime);}
+    timer=setInterval(schedule,100);
+    playing=true;btn.setAttribute("aria-pressed","true");btn.setAttribute("aria-label","Pause music");btn.textContent="❚❚";
+  }
+  function pause(){
+    if(!ctx) return;
+    clearInterval(timer);
+    master.gain.setTargetAtTime(0,ctx.currentTime,0.3);
+    playing=false;btn.setAttribute("aria-pressed","false");btn.setAttribute("aria-label","Play music");btn.textContent="♪";
+  }
+  btn.addEventListener("click",function(){playing?pause():play();});
+
+  var hero=document.getElementById("hero");
+  document.getElementById("opener").addEventListener("click",function(){
+    if(!hero.classList.contains("open")){hero.classList.add("open");if(!playing) play();}
+  });
+})();
+</script>
+</body>
+</html>

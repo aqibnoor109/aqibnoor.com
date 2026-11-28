@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="A gift for Rehana Phupho">
+<meta property="og:description" content="Tap the gift to open it.">
+<meta name="description" content="Tap the gift to open it.">
+<title>A gift for Rehana Phupho</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Noto+Nastaliq+Urdu:wght@500;700&family=Amiri&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky-top:#FBE3E6; --sky-mid:#FBD3A8; --sky-low:#F6B36A;
+  --grass:#7FA35B; --grass2:#5F8A45;
+  --box:#B3243B; --box2:#8E1A2E; --ribbon:#E6B33C;
+  --cow:#FFFDF8; --cow-line:#4A3A33; --spot:#5B4636; --snout:#F2B8B0; --horn:#C9AE7E;
+  --chunri:#C2263F; --marigold:#F39C2D; --marigold2:#F7C548;
+  --bg:#FBF1EC; --surface:#FFF9F5; --ink:#2C2547; --ink-soft:#5E5876;
+  --accent:#A62A44; --gold:#B07F22; --line:#E7CEC6;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --sky-top:#2A2350; --sky-mid:#6A3E63; --sky-low:#D07A4A;
+    --grass:#3F5E35; --grass2:#2F4828;
+    --bg:#16132B; --surface:#201C3C; --ink:#F3E8DA; --ink-soft:#BDB3C9;
+    --accent:#F2899F; --gold:#E3BA5E; --line:#3B3561;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --sky-top:#2A2350; --sky-mid:#6A3E63; --sky-low:#D07A4A;
+  --grass:#3F5E35; --grass2:#2F4828;
+  --bg:#16132B; --surface:#201C3C; --ink:#F3E8DA; --ink-soft:#BDB3C9;
+  --accent:#F2899F; --gold:#E3BA5E; --line:#3B3561;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Alegreya",Georgia,"Times New Roman",serif;font-size:1.125rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+main{max-width:460px;margin:0 auto;padding:1.5rem 1.25rem 5rem;text-align:center}
+.bismillah{font-family:"Amiri","Noto Naskh Arabic",serif;font-size:1.35rem;color:var(--gold);margin:.5rem 0 1rem;direction:rtl}
+
+.for{font-style:italic;color:var(--ink-soft);margin:0 0 .25rem}
+.to{font-size:2.2rem;font-weight:700;line-height:1.15;margin:0 0 1.25rem}
+
+.hero{position:relative;margin:0 auto;width:100%;max-width:340px}
+.hero button{all:unset;display:block;width:100%;cursor:pointer;border-radius:50% 50% 8px 8px / 30% 30% 8px 8px}
+.hero button:focus-visible{outline:3px solid var(--accent);outline-offset:6px}
+.hero svg{display:block;width:100%;height:auto}
+#lid,#box,#cow,#tail,.petal{transform-box:fill-box}
+#lid{transform-origin:50% 100%;transition:transform 1s cubic-bezier(.3,.7,.3,1),opacity .8s ease .5s}
+#box{transform-origin:50% 100%;transition:transform .8s ease .6s,opacity .6s ease .8s}
+#cow{opacity:0;transform:translateY(16px) scale(.9);transform-origin:50% 100%;transition:opacity 1s ease 1.1s,transform 1.2s cubic-bezier(.2,.8,.2,1.1) 1.1s}
+.petal{opacity:0}
+.open #lid{transform:translate(30px,-90px) rotate(24deg);opacity:0}
+.open #box{transform:scale(.6,0);opacity:0}
+.open #cow{opacity:1;transform:none}
+.open #tail{transform-origin:0 0;animation:swish 2.4s ease-in-out 2.4s infinite}
+.open .petal{animation:fall 4.6s linear 1.4s infinite}
+.open .petal:nth-of-type(2){animation-delay:2.1s}
+.open .petal:nth-of-type(3){animation-delay:2.9s}
+.open .petal:nth-of-type(4){animation-delay:3.6s}
+.open .petal:nth-of-type(5){animation-delay:4.3s}
+.open .petal:nth-of-type(6){animation-delay:5s}
+@keyframes swish{0%,100%{transform:rotate(0)}50%{transform:rotate(14deg)}}
+@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(210px) rotate(240deg);opacity:0}}
+.hint{font-style:italic;color:var(--ink-soft);font-size:1rem;margin:.75rem 0 0;transition:opacity .6s}
+.open .hint{opacity:0}
+
+.reveal{opacity:0;transform:translateY(12px);transition:opacity 1s ease 1.8s,transform 1s ease 1.8s;visibility:hidden}
+.opened .reveal{opacity:1;transform:none;visibility:visible}
+.urdu{font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;font-size:3.4rem;line-height:2;color:var(--accent);margin:1.25rem 0 0;direction:rtl}
+h1{font-weight:500;font-style:italic;font-size:1.6rem;line-height:1.3;margin:0 0 1.25rem}
+.message{max-width:34ch;margin:0 auto 1rem}
+.divider{display:block;width:120px;height:20px;margin:2rem auto}
+.closing p{margin:.2rem 0}
+.closing .sign{font-style:italic;font-size:1.35rem;color:var(--accent)}
+
+.music{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.4rem;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 14px rgba(44,37,71,.2)}
+.music:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.music[aria-pressed="true"]{color:var(--accent)}
+
+@media (prefers-reduced-motion: reduce){
+  #lid,#box,#cow,.reveal{transition:none}
+  .open #tail,.open .petal{animation:none}
+}
+</style>
+</head>
+<body>
+<main id="page">
+  <p class="bismillah" lang="ar">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+  <p class="for">A gift for</p>
+  <p class="to">Rehana Phupho</p>
+
+  <div class="hero" id="hero">
+    <button id="opener" aria-label="Open your gift and play music">
+      <svg viewBox="0 0 300 360" role="img" aria-label="A wrapped gift that opens to reveal a cow wearing a marigold garland and a red chunri">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" style="stop-color:var(--sky-top)"/>
+            <stop offset=".6" style="stop-color:var(--sky-mid)"/>
+            <stop offset="1" style="stop-color:var(--sky-low)"/>
+          </linearGradient>
+          <clipPath id="arch"><path d="M28 360 V160 C28 100 70 62 118 40 C134 32 144 22 150 8 C156 22 166 32 182 40 C230 62 272 100 272 160 V360 Z"/></clipPath>
+        </defs>
+        <g clip-path="url(#arch)">
+          <rect x="0" y="0" width="300" height="360" fill="url(#sky)"/>
+          <path d="M0 282 C70 266 150 276 210 270 C250 266 280 272 300 278 V360 H0 Z" style="fill:var(--grass)"/>
+          <path d="M0 318 C80 306 170 320 300 308 V360 H0 Z" style="fill:var(--grass2)"/>
+
+          <!-- the cow -->
+          <g id="cow">
+            <g id="tail"><path d="M218 214 C232 226 232 248 226 268" fill="none" style="stroke:var(--cow-line)" stroke-width="3" stroke-linecap="round"/><path d="M226 266 C220 272 222 282 228 284 C234 280 234 272 226 266 Z" style="fill:var(--spot)"/></g>
+            <g style="fill:var(--cow);stroke:var(--cow-line)" stroke-width="2">
+              <rect x="120" y="252" width="13" height="50" rx="5"/>
+              <rect x="190" y="252" width="13" height="50" rx="5"/>
+              <rect x="138" y="252" width="13" height="48" rx="5"/>
+              <rect x="206" y="252" width="13" height="48" rx="5"/>
+              <rect x="104" y="196" width="122" height="66" rx="32"/>
+            </g>
+            <g style="fill:var(--spot)">
+              <rect x="120" y="296" width="13" height="7" rx="2"/><rect x="190" y="296" width="13" height="7" rx="2"/>
+              <rect x="138" y="294" width="13" height="7" rx="2"/><rect x="206" y="294" width="13" height="7" rx="2"/>
+              <path d="M196 232 C206 224 220 230 218 244 C216 254 200 256 194 248 C190 242 190 236 196 232 Z"/>
+              <path d="M150 244 C158 240 168 246 164 254 C160 260 148 258 147 252 C146 248 147 246 150 244 Z"/>
+            </g>
+            <!-- chunri on the back -->
+            <path d="M138 198 H200 C204 212 204 228 198 242 C180 246 156 246 140 242 C134 228 134 212 138 198 Z" style="fill:var(--chunri)"/>
+            <path d="M140 242 C156 246 180 246 198 242" fill="none" style="stroke:var(--ribbon)" stroke-width="3"/>
+            <g style="fill:var(--ribbon)"><circle cx="152" cy="214" r="2"/><circle cx="168" cy="222" r="2"/><circle cx="184" cy="212" r="2"/><circle cx="160" cy="232" r="2"/><circle cx="182" cy="232" r="2"/></g>
+            <!-- neck and head -->
+            <path d="M84 196 C96 190 112 196 118 210 L120 236 C108 240 94 236 88 226 Z" style="fill:var(--cow);stroke:var(--cow-line)" stroke-width="2"/>
+            <path d="M58 168 C52 160 48 152 54 146" fill="none" style="stroke:var(--horn)" stroke-width="5" stroke-linecap="round"/>
+            <path d="M98 168 C104 160 108 152 102 146" fill="none" style="stroke:var(--horn)" stroke-width="5" stroke-linecap="round"/>
+            <ellipse cx="44" cy="180" rx="13" ry="6" transform="rotate(-20 44 180)" style="fill:var(--cow);stroke:var(--cow-line)" stroke-width="2"/>
+            <ellipse cx="112" cy="180" rx="13" ry="6" transform="rotate(20 112 180)" style="fill:var(--cow);stroke:var(--cow-line)" stroke-width="2"/>
+            <ellipse cx="78" cy="190" rx="26" ry="28" style="fill:var(--cow);stroke:var(--cow-line)" stroke-width="2"/>
+            <path d="M66 172 C72 166 84 166 90 174 C84 180 72 180 66 172 Z" style="fill:var(--spot)"/>
+            <ellipse cx="78" cy="212" rx="21" ry="14" style="fill:var(--snout);stroke:var(--cow-line)" stroke-width="2"/>
+            <g style="fill:var(--cow-line)"><ellipse cx="71" cy="212" rx="2.6" ry="3.4"/><ellipse cx="85" cy="212" rx="2.6" ry="3.4"/><circle cx="67" cy="188" r="3"/><circle cx="89" cy="188" r="3"/></g>
+            <!-- garland and bell -->
+            <g>
+              <circle cx="66" cy="226" r="4.5" style="fill:var(--marigold)"/><circle cx="72" cy="232" r="4.5" style="fill:var(--marigold2)"/>
+              <circle cx="80" cy="236" r="4.5" style="fill:var(--marigold)"/><circle cx="89" cy="238" r="4.5" style="fill:var(--marigold2)"/>
+              <circle cx="98" cy="237" r="4.5" style="fill:var(--marigold)"/><circle cx="106" cy="233" r="4.5" style="fill:var(--marigold2)"/>
+              <circle cx="113" cy="227" r="4.5" style="fill:var(--marigold)"/>
+              <path d="M92 242 L86 256 H100 Z" style="fill:var(--ribbon)"/><circle cx="93" cy="257" r="2.4" style="fill:var(--gold)"/>
+            </g>
+          </g>
+
+          <!-- the wrapped gift -->
+          <g id="box">
+            <rect x="92" y="214" width="116" height="88" rx="4" style="fill:var(--box)"/>
+            <rect x="144" y="214" width="12" height="88" style="fill:var(--ribbon)"/>
+            <rect x="92" y="250" width="116" height="10" style="fill:var(--ribbon)" opacity=".9"/>
+          </g>
+          <g id="lid">
+            <rect x="84" y="194" width="132" height="24" rx="4" style="fill:var(--box2)"/>
+            <rect x="144" y="194" width="12" height="24" style="fill:var(--ribbon)"/>
+            <path d="M150 194 C128 170 114 184 128 194 Z M150 194 C172 170 186 184 172 194 Z" style="fill:var(--ribbon)"/>
+            <circle cx="150" cy="193" r="5" style="fill:var(--gold)"/>
+          </g>
+
+          <g style="fill:var(--marigold)">
+            <ellipse class="petal" cx="70" cy="110" rx="3.2" ry="2"/><ellipse class="petal" cx="120" cy="96" rx="3.2" ry="2"/>
+            <ellipse class="petal" cx="168" cy="104" rx="3.2" ry="2"/><ellipse class="petal" cx="226" cy="114" rx="3.2" ry="2"/>
+            <ellipse class="petal" cx="98" cy="126" rx="3.2" ry="2"/><ellipse class="petal" cx="200" cy="90" rx="3.2" ry="2"/>
+          </g>
+        </g>
+        <path d="M28 360 V160 C28 100 70 62 118 40 C134 32 144 22 150 8 C156 22 166 32 182 40 C230 62 272 100 272 160 V360" fill="none" style="stroke:var(--gold)" stroke-width="2.5"/>
+        <path d="M16 360 V156 C16 92 62 50 112 28 C130 20 142 10 150 -4" fill="none" style="stroke:var(--gold)" stroke-width="1" opacity=".6"/>
+        <path d="M284 360 V156 C284 92 238 50 188 28 C170 20 158 10 150 -4" fill="none" style="stroke:var(--gold)" stroke-width="1" opacity=".6"/>
+      </svg>
+    </button>
+    <p class="hint">Tap the gift to open it</p>
+  </div>
+
+  <section class="reveal" aria-live="polite">
+    <p class="urdu" lang="ur">پھپھو کا نیگ</p>
+    <h1>Your neg, with all our love</h1>
+    <p class="message">On the wedding of your nephew Muhammad Aqib, the whole family presents you with this cow as your neg. Your love, your duas and your place in this family made this day possible.</p>
+    <p class="message">May she bring barakah to your home, as you have always brought it to ours.</p>
+    <svg class="divider" viewBox="0 0 120 20" aria-hidden="true"><path d="M0 10 H45 M75 10 H120" style="stroke:var(--gold)" stroke-width="1"/><path d="M60 2 L68 10 L60 18 L52 10 Z" style="fill:var(--gold)"/></svg>
+    <div class="closing">
+      <p>With love and respect,</p>
+      <p class="sign">Abdul Shakoor and family</p>
+    </div>
+  </section>
+</main>
+
+<button class="music" id="music" aria-pressed="false" aria-label="Play music">♪</button>
+
+<script>
+(function(){
+  /* Original festive bhangra-style music: a bright melody, tumbi-like plucks and a dhol chaal beat, made in the browser */
+  var ctx=null,master=null,playing=false,timer=null,nextTime=0,step=0;
+  var C=293.66;
+  var scale={S:1,R:9/8,G:5/4,M:4/3,P:3/2,D:5/3,N:15/8,s:2};
+  var tune=["P","P","D","P","M","G","R","G","P",null,"P","D","s",null,"D","P",
+            "M","G","M","P","G","R","S",null,"R","G","M","G","R","S","N_","S"];
+  var tumbi=[null,"s",null,"s",null,"s","P","s"];
+  function freq(n){ if(n==="N_") return C*scale.N/2; return C*scale[n]; }
+  function pluck(f,t){
+    var o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain();
+    o.type="sawtooth";o.frequency.value=f;o2.type="triangle";o2.frequency.value=f*2;
+    var lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=2400;
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(0.12,t+0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+0.4);
+    o.connect(lp);o2.connect(lp);lp.connect(g);g.connect(master);
+    o.start(t);o2.start(t);o.stop(t+0.45);o2.stop(t+0.45);
+  }
+  function ting(f,t){
+    var o=ctx.createOscillator(),g=ctx.createGain();
+    o.type="square";o.frequency.value=f*2;
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(0.04,t+0.005);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+0.12);
+    o.connect(g);g.connect(master);o.start(t);o.stop(t+0.14);
+  }
+  /* Dhol chaal: B = dagga (bass side), T = tilli (treble side), t = soft tilli */
+  var dholki=["B",null,"t","T","B",null,"T",null,"B","t","T","T","B",null,"T","t"],noise=null,rolled=false;
+  function getNoise(){
+    if(!noise){var len=Math.floor(ctx.sampleRate*0.25);noise=ctx.createBuffer(1,len,ctx.sampleRate);var d=noise.getChannelData(0);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);}
+    return noise;
+  }
+  /* Dagga: deep skin boom with a pitch drop, a body overtone and a felt thump */
+  function boom(t,v){
+    v=v||1;
+    var o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain(),g2=ctx.createGain();
+    o.type="sine";o.frequency.setValueAtTime(115,t);o.frequency.exponentialRampToValueAtTime(42,t+0.35);
+    o2.type="triangle";o2.frequency.setValueAtTime(230,t);o2.frequency.exponentialRampToValueAtTime(88,t+0.25);
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.95*v,t+0.006);g.gain.exponentialRampToValueAtTime(0.0001,t+0.55);
+    g2.gain.setValueAtTime(0.0001,t);g2.gain.exponentialRampToValueAtTime(0.25*v,t+0.006);g2.gain.exponentialRampToValueAtTime(0.0001,t+0.3);
+    o.connect(g);o2.connect(g2);g.connect(master);g2.connect(master);
+    o.start(t);o2.start(t);o.stop(t+0.6);o2.stop(t+0.35);
+    var s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),ng=ctx.createGain();
+    f.type="lowpass";f.frequency.value=380;ng.gain.value=0.5*v;
+    s.buffer=getNoise();s.connect(f);f.connect(ng);ng.connect(master);s.start(t);s.stop(t+0.12);
+  }
+  /* Tilli: the sharp crack of the thin stick on the treble side */
+  function tak(t,v){
+    v=v||1;
+    var o=ctx.createOscillator(),g=ctx.createGain();
+    o.type="triangle";o.frequency.setValueAtTime(760,t);o.frequency.exponentialRampToValueAtTime(480,t+0.07);
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.28*v,t+0.003);g.gain.exponentialRampToValueAtTime(0.0001,t+0.09);
+    o.connect(g);g.connect(master);o.start(t);o.stop(t+0.1);
+    var s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),ng=ctx.createGain();
+    f.type="bandpass";f.frequency.value=3200;f.Q.value=1.8;ng.gain.value=0.55*v;
+    s.buffer=getNoise();s.connect(f);f.connect(ng);ng.connect(master);s.start(t);s.stop(t+0.06);
+  }
+  /* Opening dhol roll: tilli flams building up into a big dagga hit */
+  function roll(t0){
+    for(var i=0;i<14;i++){tak(t0+i*0.085,0.35+i*0.05);}
+    boom(t0+14*0.085,1.1);tak(t0+14*0.085,1);
+    return t0+14*0.085+0.5;
+  }
+  function startDrone(){
+    [C/2,C*3/4,C].forEach(function(f,i){
+      var o=ctx.createOscillator(),g=ctx.createGain(),lfo=ctx.createOscillator(),lg=ctx.createGain();
+      o.type="sine";o.frequency.value=f;g.gain.value=0.05;
+      lfo.frequency.value=0.12+i*0.06;lg.gain.value=0.015;g.gain.value=0.025;
+      lfo.connect(lg);lg.connect(g.gain);o.connect(g);g.connect(master);
+      o.start();lfo.start();
+    });
+  }
+  function schedule(){
+    while(nextTime<ctx.currentTime+0.3){
+      var n=tune[step%tune.length];
+      if(n) pluck(freq(n),nextTime);
+      var b=dholki[step%dholki.length];
+      if(b==="B") boom(nextTime); else if(b==="T") tak(nextTime); else if(b==="t") tak(nextTime,0.45);
+      var tb=tumbi[step%tumbi.length];
+      if(tb) ting(freq(tb),nextTime);
+      nextTime+=0.16;step++;
+    }
+  }
+  var btn=document.getElementById("music");
+  function play(){
+    if(!ctx){
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC) return;
+      ctx=new AC();master=ctx.createGain();master.gain.value=0;
+      var comp=ctx.createDynamicsCompressor();comp.threshold.value=-12;comp.ratio.value=4;
+      master.connect(comp);comp.connect(ctx.destination);
+      startDrone();
+    }
+    ctx.resume();
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setTargetAtTime(0.7,ctx.currentTime,0.8);
+    nextTime=ctx.currentTime+0.4;
+    if(!rolled){rolled=true;nextTime=roll(nextTime);}
+    timer=setInterval(schedule,100);
+    playing=true;btn.setAttribute("aria-pressed","true");btn.setAttribute("aria-label","Pause music");btn.textContent="❚❚";
+  }
+  function pause(){
+    if(!ctx) return;
+    clearInterval(timer);
+    master.gain.setTargetAtTime(0,ctx.currentTime,0.3);
+    playing=false;btn.setAttribute("aria-pressed","false");btn.setAttribute("aria-label","Play music");btn.textContent="♪";
+  }
+  btn.addEventListener("click",function(){playing?pause():play();});
+
+  var hero=document.getElementById("hero"),page=document.getElementById("page");
+  document.getElementById("opener").addEventListener("click",function(){
+    if(!hero.classList.contains("open")){hero.classList.add("open");page.classList.add("opened");if(!playing) play();}
+  });
+})();
+</script>
+</body>
+</html>
