@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="انیلہ کی ڈھولکی">
+<meta property="og:description" content="Sunday 6 December 2026, 6:00 pm at home.">
+<title>Aneela ki Dholki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Noto+Nastaliq+Urdu:wght@500;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: warm, festive, family; a mayun evening at home
+IDEA: a green-and-gold mayun card of cartoon arches, behind curtains
+PICTURE: velvet curtains with gota trim and marigold strings, then the card itself
+COLOUR and TYPE: haldi yellow, leaf green, marigold orange; Nastaliq for Urdu, Great Vibes name, Cormorant
+LAYOUT: curtains, then a two-tab menu over a sideways two-page card
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#f7c531,#241904);--card:#2d5f2a;--ink:#fff6dc;
+--green:#f7c948;--orange:#f08a12;--deep:#ffd25e;--line:#e9b949;
+--soft:#fdf6e3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Jost",system-ui,sans-serif;overflow-x:clip;
+background-image:radial-gradient(circle at 20% 10%,light-dark(#ffd95c,#3b2a08) 0 18%,transparent 40%),radial-gradient(circle at 85% 90%,light-dark(#f4b01c,#1f1503) 0 20%,transparent 45%)}
+.ur{font-family:"Noto Nastaliq Urdu",serif;direction:rtl}
+
+/* garland */
+.toran{position:fixed;top:0;left:0;right:0;height:110px;pointer-events:none;z-index:7}
+.toran svg{width:100%;height:100%}
+
+/* curtains */
+.stage{position:fixed;inset:0;z-index:6;cursor:pointer}
+.stage.done{visibility:hidden}
+.cur{position:absolute;top:0;bottom:0;width:50.5%;transition:transform 1.8s cubic-bezier(.7,0,.25,1);
+background:
+ linear-gradient(to bottom,transparent 92%,#d9a520 92% 93.5%,transparent 93.5% 95%,#d9a520 95% 100%),
+ repeating-linear-gradient(90deg,#0f3d1a 0,#1f6a2c 22px,#2e8a3a 34px,#1f6a2c 46px,#0f3d1a 64px);
+box-shadow:inset 0 0 60px rgba(0,0,0,.45)}
+.cur::after{content:"";position:absolute;top:0;bottom:0;width:16px;
+background:repeating-linear-gradient(180deg,#f1c94a 0 10px,#c8901e 10px 14px)}
+.cl{left:0}.cl::after{right:0}
+.cr{right:0}.cr::after{left:0}
+.stage.open .cl{transform:translateX(-102%)}
+.stage.open .cr{transform:translateX(102%)}
+.tie{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#fff6d6;transition:opacity .5s;z-index:2;width:min(300px,86vw)}
+.stage.open .tie{opacity:0}
+.medal{width:132px;height:132px;margin:0 auto;border-radius:50%;display:grid;place-items:center;
+background:radial-gradient(circle at 35% 30%,#ffc24d,#e2660a 70%);box-shadow:0 18px 40px -12px rgba(0,0,0,.6),0 0 0 6px #f1c94a,0 0 0 7px #8a5a0a}
+.medal .ms{font:700 34px/1.8 "Noto Nastaliq Urdu",serif;color:#fffaf0}
+.tie p{margin:16px 0 0;font:italic 500 20px "Cormorant Garamond",serif}
+.tie .ur{font-size:16px;margin-top:4px;line-height:2}
+.pulse{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+
+/* layout */
+.app{display:flex;justify-content:center;padding:100px 14px 84px}
+.card{position:relative;width:min(440px,100%);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='150'%3E%3Cg fill='%23b5d99c' opacity='.22'%3E%3Cg transform='translate(24 30)'%3E%3Ccircle cx='0' cy='-5' r='4'/%3E%3Ccircle cx='5' cy='-1' r='4'/%3E%3Ccircle cx='3' cy='5' r='4'/%3E%3Ccircle cx='-3' cy='5' r='4'/%3E%3Ccircle cx='-5' cy='-1' r='4'/%3E%3C/g%3E%3Cg transform='translate(98 104)'%3E%3Ccircle cx='0' cy='-5' r='4'/%3E%3Ccircle cx='5' cy='-1' r='4'/%3E%3Ccircle cx='3' cy='5' r='4'/%3E%3Ccircle cx='-3' cy='5' r='4'/%3E%3Ccircle cx='-5' cy='-1' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");border-radius:18px;padding:30px 22px 30px;text-align:center;color:var(--ink);
+box-shadow:0 24px 60px -20px rgba(30,50,0,.55),0 0 0 1px var(--line) inset}
+.card::before{content:"";position:absolute;inset:10px;border:1.5px dashed var(--line);border-radius:12px;pointer-events:none;opacity:.8}
+.corner{position:absolute;width:44px;height:44px;opacity:.9}
+.corner.k1{top:16px;left:16px}.corner.k2{top:16px;right:16px;transform:scaleX(-1)}
+.corner.k3{bottom:16px;left:16px;transform:scaleY(-1)}.corner.k4{bottom:16px;right:16px;transform:scale(-1)}
+.kicker{font:600 15px/1.4 "Cormorant Garamond",serif;color:var(--green);margin:8px 0 14px;font-variant:small-caps;letter-spacing:.04em}
+.arch{background:var(--soft);border:2px solid var(--line);border-radius:999px 999px 16px 16px;box-shadow:0 0 0 5px var(--soft),0 10px 24px -8px rgba(0,0,0,.45);overflow:hidden}
+.hero{width:min(300px,84%);margin:0 auto 8px;padding:18px 6px 4px}
+.arch svg{display:block;width:100%;height:auto}
+h1{margin:6px 0 0;font-weight:400}
+h1 .u{display:block;font:700 clamp(40px,12vw,54px)/2.1 "Noto Nastaliq Urdu",serif;color:var(--deep);direction:rtl}
+h1 .k{display:block;font:italic 600 clamp(32px,9vw,40px)/1.1 "Cormorant Garamond",serif;margin-top:-6px}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:fl .7s ease-in-out infinite alternate}
+@keyframes fl{to{transform:scale(.88,1.08) rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.flame{animation:none}}
+.div{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0}
+.div i{width:70px;height:2px;background:var(--line)}.div b{width:10px;height:10px;background:var(--line);transform:rotate(45deg)}
+.inv{font:italic 500 18px/1.45 "Cormorant Garamond",serif;margin:0 auto 18px;max-width:30ch}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);margin:0 0 24px}
+.facts div{padding:12px 4px}.facts div+div{border-inline-start:1px solid var(--line)}
+.facts b{display:block;font:600 21px/1.15 "Cormorant Garamond",serif;white-space:nowrap}
+.facts span{font-size:13px;color:var(--green)}
+h2{font:600 28px/1.1 "Cormorant Garamond",serif;margin:0 0 14px;color:var(--green)}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;margin-bottom:24px}
+.act .arch{padding:12px 2px 0;border-radius:90px 90px 12px 12px}
+.act b{display:block;font:600 20px/1.15 "Cormorant Garamond",serif;margin-top:10px}
+.act p{margin:2px 0 0;font-size:13px;line-height:1.4;opacity:.9}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 6px}
+.cd div{background:var(--soft);border-radius:10px;padding:8px 0;color:#3b2a06}
+.cd b{display:block;font:600 26px/1 "Cormorant Garamond",serif;color:#b4500a}
+.cd span{font-size:13px}
+.note{font:italic 500 19px/1.4 "Cormorant Garamond",serif;margin:18px 0 0}
+.btn{margin-top:14px;min-height:44px;padding:0 22px;border:0;border-radius:999px;background:var(--green);color:#22300a;font:500 15px "Jost",sans-serif;cursor:pointer}
+.btn:focus-visible,.mus:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+
+.mus{position:fixed;right:14px;bottom:14px;z-index:5;width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;
+background:#2d5f2a;color:#f7c948;display:grid;place-items:center;box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
+.mus svg{width:22px;height:22px}
+.mus .bars rect{transform-origin:center bottom;transform-box:fill-box}
+.mus.on .bars rect{animation:eq .9s ease-in-out infinite alternate}
+.mus .bars rect:nth-child(2){animation-delay:.3s}.mus .bars rect:nth-child(3){animation-delay:.6s}
+@keyframes eq{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.mus:not(.on) .bars{opacity:.55}
+.mus:not(.on)::after{content:"";position:absolute;width:30px;height:2px;background:currentColor;transform:rotate(-45deg)}
+
+.petal{position:fixed;top:-20px;width:12px;height:12px;border-radius:50% 0 50% 0;z-index:8;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
+@media (prefers-reduced-motion:reduce){.petal{display:none}.cur{transition-duration:.01s}.pulse{animation:none}.pages{scroll-behavior:auto}}
+@media(max-width:360px){.card{padding:24px 14px 20px}.c b{font-size:19px}.p1 .title{font-size:36px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<g id="m"><circle r="9" fill="#f08a12"/><circle r="6" fill="#ffb020"/><circle r="2.6" fill="#c45a00"/></g>
+<g id="y"><circle r="7" fill="#ffd21f"/><circle r="4" fill="#ffe56b"/></g>
+<path id="lf" d="M0 0q6 10 0 22q-6-12 0-22z" fill="#3f8a33"/>
+<g id="cn"><path d="M4 40V12q0-8 8-8h28" fill="none" stroke="#d9a520" stroke-width="1.5"/><path d="M9 34V15q0-6 6-6h19" fill="none" stroke="#f7c948" stroke-width="1"/>
+<g transform="translate(12 12) scale(.6)"><use href="#m"/></g></g>
+</defs>
+</svg>
+
+<div class="toran" aria-hidden="true">
+<svg viewBox="0 0 400 110" preserveAspectRatio="none"><path d="M0 6 Q100 70 200 6 Q300 70 400 6" fill="none" stroke="#6b4a10" stroke-width="1.5"/><g id="flowers"></g></svg>
+</div>
+
+<div class="stage" id="stage" role="button" tabindex="0" aria-label="Open the curtains">
+<div class="cur cl"></div><div class="cur cr"></div>
+<div class="tie">
+<div class="medal pulse"><span class="ms ur">ڈھولکی</span></div>
+<p>Tap to open</p>
+</div>
+</div>
+
+<main class="app">
+<article class="card">
+<svg class="corner k1"><use href="#cn"/></svg><svg class="corner k2"><use href="#cn"/></svg><svg class="corner k3"><use href="#cn"/></svg><svg class="corner k4"><use href="#cn"/></svg>
+<p class="kicker">With love, you are invited to</p>
+<div class="arch hero"><svg id="s-hero" viewBox="34 14 172 182" role="img" aria-label="A mehndi thaal with diyas, mehndi cones and marigolds"></svg></div>
+<h1><span class="u">انیلہ کی ڈھولکی</span></h1>
+<div class="div" aria-hidden="true"><i></i><b></b><i></i></div>
+<p class="inv">Come celebrate with haldi, mehndi, dholki, good food and a lot of laughter.</p>
+<div class="facts">
+<div><b>Sun, 6 Dec</b><span>2026</span></div>
+<div><b>6:00 pm</b><span>Evening</span></div>
+<div><b>At home</b><span>Venue</span></div>
+</div>
+
+<h2>The evening</h2>
+<div class="acts">
+<div class="act"><div class="arch"><svg id="s-mehndi" viewBox="0 0 200 160" role="img" aria-label="Two girls applying mehndi"></svg></div><b>Mehndi</b><p>Henna for the bride and every hand that wants it</p></div>
+<div class="act"><div class="arch"><svg id="s-dholki" viewBox="0 0 200 160" role="img" aria-label="A girl playing the dholak"></svg></div><b>Dholki and songs</b><p>Tappay, geet and a dholak that won't stop</p></div>
+<div class="act"><div class="arch"><svg id="s-games" viewBox="0 0 200 160" role="img" aria-label="Two girls playing ludo"></svg></div><b>Games</b><p>Ludo, dares and a little friendly rivalry</p></div>
+<div class="act"><div class="arch"><svg id="s-food" viewBox="0 0 200 160" role="img" aria-label="Two guests enjoying food"></svg></div><b>Food</b><p>Dinner and desi treats, served with love</p></div>
+</div>
+
+<h2>Counting down</h2>
+<div class="cd" id="cd" aria-label="Countdown to the Mayun"></div>
+
+<p class="note">Your presence will make the evening complete.</p>
+<button class="btn" id="petals">Shower petals</button>
+</article>
+</main>
+
+<button class="mus" id="mus" aria-label="Play music" aria-pressed="false"><svg viewBox="0 0 24 24" class="bars"><rect x="4" y="6" width="3.5" height="14" rx="1" fill="currentColor"/><rect x="10.25" y="3" width="3.5" height="17" rx="1" fill="currentColor"/><rect x="16.5" y="8" width="3.5" height="12" rx="1" fill="currentColor"/></svg></button>
+
+<script>
+{
+/* garland */
+const g=document.getElementById('flowers');let s='';
+for(let i=0;i<=40;i++){const x=i*10,t=(x%200)/200,y=6+128*t*(1-t)+(i%2?2:0);
+ s+=`<g transform="translate(${x} ${y})"><use href="#${i%2?'y':'m'}"/></g>`;
+ if(i%5===0)s+=`<g transform="translate(${x} ${y+8})"><use href="#lf"/></g><g transform="translate(${x} ${y+26}) scale(.8)"><use href="#m"/></g>`}
+g.innerHTML=s;
+
+/* cartoon scenes */
+const P=o=>{const{x,y,skin='#e8b48a',hair='#2b1a12',shirt,pants=shirt,dup,male,hands=[],sit=true,mehndi,mouth,stache}=o;let s='';
+ if(!male)s+=`<path d="M${x-19} ${y} Q${x-23} ${y+26} ${x-14} ${y+32} L${x+14} ${y+32} Q${x+23} ${y+26} ${x+19} ${y}Z" fill="${hair}"/>`;
+ if(sit)s+=`<ellipse cx="${x}" cy="${y+64}" rx="31" ry="11" fill="${pants}"/><ellipse cx="${x-27}" cy="${y+68}" rx="6" ry="3.5" fill="${skin}"/><ellipse cx="${x+27}" cy="${y+68}" rx="6" ry="3.5" fill="${skin}"/>`;
+ s+=`<path d="M${x-15} ${y+17} Q${x} ${y+13} ${x+15} ${y+17} L${x+23} ${y+62} Q${x} ${y+69} ${x-23} ${y+62}Z" fill="${shirt}"/>`;
+ s+=`<path d="M${x-5} ${y+17} L${x} ${y+26} L${x+5} ${y+17}" fill="none" stroke="#f1c94a" stroke-width="1.6"/><path d="M${x-21} ${y+56} Q${x} ${y+62} ${x+21} ${y+56}" fill="none" stroke="#f1c94a" stroke-width="1.6" stroke-dasharray="2 2"/>`;
+ s+=`<rect x="${x-5}" y="${y+12}" width="10" height="7" fill="${skin}"/><ellipse cx="${x}" cy="${y}" rx="16" ry="17" fill="${skin}"/>`;
+ if(male){s+=`<path d="M${x-16} ${y-1} Q${x-17} ${y-20} ${x} ${y-19} Q${x+17} ${y-20} ${x+16} ${y-1} Q${x+11} ${y-12} ${x} ${y-11} Q${x-11} ${y-12} ${x-16} ${y-1}Z" fill="${hair}"/>`;
+  if(stache)s+=`<path d="M${x-9} ${y+7} Q${x-4} ${y+3} ${x} ${y+6} Q${x+4} ${y+3} ${x+9} ${y+7} Q${x+4} ${y+6} ${x} ${y+8} Q${x-4} ${y+6} ${x-9} ${y+7}Z" fill="#2b1a12"/>`}
+ else s+=`<path d="M${x-16} ${y-2} Q${x-15} ${y-20} ${x} ${y-18} Q${x+15} ${y-20} ${x+16} ${y-2} Q${x+9} ${y-14} ${x} ${y-10} Q${x-9} ${y-14} ${x-16} ${y-2}Z" fill="${hair}"/><circle cx="${x}" cy="${y-6}" r="1.5" fill="#d32f2f"/><circle cx="${x-16}" cy="${y+8}" r="2.3" fill="#f1c94a"/><circle cx="${x+16}" cy="${y+8}" r="2.3" fill="#f1c94a"/>`;
+ s+=`<path d="M${x-10} ${y+1} q3.5 -4 7 0 M${x+3} ${y+1} q3.5 -4 7 0" stroke="#3a2210" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="${x-10}" cy="${y+6}" r="3.4" fill="#f08a8a" opacity=".55"/><circle cx="${x+10}" cy="${y+6}" r="3.4" fill="#f08a8a" opacity=".55"/>`;
+ s+=mouth==='open'?`<path d="M${x-5} ${y+9} q5 7 10 0z" fill="#b23a3a"/>`:`<path d="M${x-4.5} ${y+9} q4.5 4.5 9 0" stroke="#8a2a2a" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+ if(dup)s+=`<path d="M${x-20} ${y+2} Q${x-23} ${y-25} ${x} ${y-25} Q${x+23} ${y-25} ${x+20} ${y+2} L${x+27} ${y+44} Q${x+21} ${y+48} ${x+16} ${y+32} Q${x+18} ${y-12} ${x} ${y-14} Q${x-18} ${y-12} ${x-16} ${y+32} Q${x-21} ${y+48} ${x-27} ${y+44}Z" fill="${dup}"/><path d="M${x-16} ${y+32} Q${x-18} ${y-12} ${x} ${y-14} Q${x+18} ${y-12} ${x+16} ${y+32}" fill="none" stroke="#f1c94a" stroke-width="2" stroke-dasharray="2.5 2"/>`;
+ hands.forEach(([hx,hy],i)=>{const sx=x+(i?15:-15),sy=y+25;s+=`<path d="M${sx} ${sy} L${hx} ${hy}" stroke="${shirt}" stroke-width="9" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="5.2" fill="${skin}"/>`;
+  if(mehndi)s+=`<circle cx="${hx}" cy="${hy}" r="2.4" fill="none" stroke="#9a3d0c" stroke-width="1.1"/><circle cx="${hx}" cy="${hy}" r=".9" fill="#9a3d0c"/>`});
+ return s};
+const note=(x,y,c='#c2185b',sc=1)=>`<g transform="translate(${x} ${y}) scale(${sc})" fill="${c}"><ellipse cx="0" cy="12" rx="4.5" ry="3.5" transform="rotate(-20 0 12)"/><path d="M3.5 11V-4l9 3v4l-7-2v10z"/></g>`;
+const flw=(x,y,sc=1)=>`<g transform="translate(${x} ${y}) scale(${sc})"><use href="#m"/></g>`;
+const shade=(x,y,rx)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="6" fill="rgba(90,60,20,.16)"/>`;
+const motion=(x,y,r)=>`<path d="M${x} ${y} q${6*r} -6 ${12*r} 0 M${x+2*r} ${y+6} q${5*r} -5 ${10*r} 0" stroke="#c2185b" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+const S={
+'hero':shade(120,182,74)+`<path d="M10 22 Q60 52 120 26 Q180 52 230 22" fill="none" stroke="#6b4a10"/>`+[30,52,74,96,120,144,166,188,210].map((x,i)=>flw(x,[6,14,19,20,8,20,19,14,6][i]+24,.8)).join('')
+ +`<defs><radialGradient id="glow"><stop offset="0" stop-color="#ffd25e" stop-opacity=".7"/><stop offset="1" stop-color="#ffd25e" stop-opacity="0"/></radialGradient></defs>`
+ +`<ellipse cx="120" cy="158" rx="74" ry="22" fill="#a8741a"/><ellipse cx="120" cy="154" rx="74" ry="21" fill="#c8901e"/><ellipse cx="120" cy="153" rx="64" ry="16" fill="#f2c14e"/>`
+ +`<ellipse cx="120" cy="153" rx="69" ry="18.5" fill="none" stroke="#fff2a8" stroke-width="1.6" stroke-dasharray="1.5 4"/><ellipse cx="120" cy="153" rx="52" ry="12" fill="none" stroke="#e0a32a" stroke-width="1.2"/>`
+ +[[62,150],[74,162],[166,162],[178,150],[100,166],[140,166],[120,140]].map(([x,y],k)=>`<ellipse cx="${x}" cy="${y}" rx="3" ry="1.8" fill="#d6243f" transform="rotate(${k*40} ${x} ${y})"/>`).join('')
+ +`<path d="M100 104 L88 72 L95 70 L107 102Z" fill="#7a3a08"/><path d="M96 92l7-2" stroke="#f1c94a" stroke-width="2.5"/><path d="M88 72l7-2" stroke="#f1c94a" stroke-width="1.5"/>`
+ +`<path d="M140 104 L152 72 L145 70 L133 102Z" fill="#7a3a08"/><path d="M144 92l-7-2" stroke="#f1c94a" stroke-width="2.5"/><path d="M152 72l-7-2" stroke="#f1c94a" stroke-width="1.5"/>`
+ +`<path d="M92 108h56q-4 30-28 34q-24-4-28-34z" fill="#b4500a"/><path d="M96 122q24 10 48 0" stroke="#f1c94a" stroke-width="2" fill="none" stroke-dasharray="3 2"/>`
+ +`<ellipse cx="120" cy="108" rx="28" ry="7" fill="#f1c94a"/><ellipse cx="120" cy="108" rx="24" ry="5" fill="#4a6b1c"/><path d="M106 107q6-3 12 0q6-3 12 0" stroke="#6d8f2a" stroke-width="1.5" fill="none"/>`
+ +[[64,146],[176,146]].map(([x,y])=>`<g transform="translate(${x} ${y})"><circle cx="0" cy="-14" r="16" fill="url(#glow)"/><path d="M-13 0q13 11 26 0q-5-6-13-6q-8 0-13 6z" fill="#d9761f"/><path d="M-13 0q13 5 26 0" stroke="#f1c94a" stroke-width="1.3" fill="none"/><g class="flame"><path d="M0 -6q-6-8 0-18q6 10 0 18z" fill="#ff9a1f"/><path d="M0 -7q-3-5 0-10q3 5 0 10z" fill="#fff2a8"/></g></g>`).join('')
+ +flw(86,156,.75)+flw(154,156,.75)+flw(120,166,.8)+`<path d="M74 158q-10-2-10-8q9-1 12 6zM166 158q10-2 10-8q-9-1-12 6z" fill="#3f8a33"/>`
+ +[[60,80],[180,84],[70,112],[172,116]].map(([x,y])=>`<path d="M${x} ${y-5}l1.4 3.6 3.6 1.4-3.6 1.4-1.4 3.6-1.4-3.6-3.6-1.4 3.6-1.4z" fill="#e9b949"/>`).join(''),
+'mehndi':shade(100,146,78)+P({x:60,y:62,shirt:'#e5487a',pants:'#b0185a',dup:'#f08a12',hands:[[86,100],[96,92]]})
+ +P({x:140,y:62,shirt:'#f7c531',pants:'#f08a12',dup:'#2f8a3a',hands:[[112,98],[166,104]],mehndi:1,mouth:'open'})
+ +`<path d="M92 84 L110 97 L98 96Z" fill="#7a3a08"/><path d="M92 84l3 5" stroke="#f1c94a" stroke-width="2"/>`+flw(100,30,.7)+note(176,22,'#2f8a3a',.8),
+'dholki':shade(100,148,80)+P({x:100,y:52,shirt:'#2f8a3a',pants:'#1f6a2c',dup:'#c2185b',hands:[[64,104],[136,104]],mouth:'open'})
+ +`<path d="M66 92q34-8 68 0v30q-34 8-68 0z" fill="#c2185b"/><path d="M70 94 78 120 86 92 94 122 102 92 110 122 118 92 126 120 132 94" fill="none" stroke="#f7c531" stroke-width="2"/><path d="M66 94q34-7 68 0M66 120q34 7 68 0" stroke="#f7c531" stroke-width="2.5" fill="none"/>`
+ +`<ellipse cx="66" cy="107" rx="7" ry="16" fill="#f6e7c8" stroke="#7a3a08" stroke-width="2"/><ellipse cx="134" cy="107" rx="7" ry="16" fill="#f6e7c8" stroke="#7a3a08" stroke-width="2"/>`
+ +`<circle cx="64" cy="104" r="5.2" fill="#e8b48a"/><circle cx="136" cy="104" r="5.2" fill="#e8b48a"/>`+motion(36,94,-1)+motion(164,94,1)+note(30,40)+note(160,30,'#f08a12'),
+'games':shade(100,148,84)+P({x:52,y:58,shirt:'#7b4fc9',pants:'#4e2f8f',dup:'#f7c531',hands:[[74,108],[84,116]],mouth:'open'})
+ +P({x:148,y:58,shirt:'#e5487a',pants:'#b0185a',dup:'#2f8a3a',hands:[[116,116],[128,92]]})
+ +`<g transform="translate(100 124) scale(1 .55) rotate(45)"><rect x="-24" y="-24" width="48" height="48" fill="#fffaf0" stroke="#c8901e" stroke-width="2"/><rect x="-24" y="-24" width="18" height="18" fill="#e2453c"/><rect x="6" y="-24" width="18" height="18" fill="#2f8a3a"/><rect x="-24" y="6" width="18" height="18" fill="#2a6fd1"/><rect x="6" y="6" width="18" height="18" fill="#f2b705"/></g>`
+ +`<g transform="rotate(-18 104 72)"><rect x="96" y="64" width="16" height="16" rx="4" fill="#fff" stroke="#7a3a08" stroke-width="1.4"/><g fill="#7a3a08"><circle cx="100" cy="68" r="1.5"/><circle cx="104" cy="72" r="1.5"/><circle cx="108" cy="76" r="1.5"/></g></g>`
+ +`<path d="M118 72q4-6 10-4" stroke="#c2185b" stroke-width="2" fill="none" stroke-linecap="round"/>`+flw(100,26,.7),
+'food':shade(100,148,82)+P({x:58,y:58,male:1,stache:1,shirt:'#4a90c2',pants:'#2e6a96',hands:[[50,108],[70,108]],mouth:'open',hair:'#2b1a12'})
+ +`<ellipse cx="60" cy="112" rx="24" ry="7" fill="#fffaf0" stroke="#c8901e" stroke-width="1.5"/><path d="M42 110q18-14 36 0z" fill="#f2b04a"/><g fill="#fff"><circle cx="54" cy="105" r="1.3"/><circle cx="62" cy="103" r="1.3"/><circle cx="68" cy="106" r="1.3"/></g><g fill="#3f8a33"><circle cx="58" cy="107" r="1.2"/><circle cx="66" cy="104" r="1.1"/></g>`
+ +`<g fill="none" stroke="#c8901e" stroke-width="1.8" stroke-linecap="round" opacity=".8"><path d="M54 92q-4-5 0-10M64 90q-4-5 0-10"/></g>`
+ +P({x:142,y:58,shirt:'#f08a12',pants:'#c45a00',dup:'#e5487a',hands:[[142,74],[166,110]]})
+ +`<circle cx="142" cy="74" r="6" fill="none" stroke="#f2a20a" stroke-width="2.5"/><circle cx="142" cy="74" r="2.6" fill="none" stroke="#f2a20a" stroke-width="2"/>`
+ +`<ellipse cx="166" cy="114" rx="16" ry="5" fill="#fffaf0" stroke="#c8901e" stroke-width="1.5"/><g fill="none" stroke="#f2a20a" stroke-width="2.2"><circle cx="160" cy="110" r="4"/><circle cx="170" cy="110" r="4"/></g>`
+ +`<path d="M98 140h22q-2 10-11 11q-9-1-11-11z" fill="#b87a1e"/><ellipse cx="109" cy="140" rx="11" ry="3" fill="#8a5a0a"/>`+flw(100,26,.7)};
+for(const k in S){const el=document.getElementById('s-'+k);if(el)el.innerHTML=S[k]}
+
+/* countdown */
+const target=new Date('2026-12-06T18:00:00'),cd=document.getElementById('cd');
+const tick=()=>{const d=target-new Date();
+ if(d<=0){cd.style.display='block';cd.innerHTML='<p class="note" style="margin:0">The celebration has begun. Mubarak!</p>';return}
+ cd.innerHTML=[[Math.floor(d/864e5),'days'],[Math.floor(d/36e5)%24,'hours'],[Math.floor(d/6e4)%60,'mins'],[Math.floor(d/1e3)%60,'secs']]
+  .map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')};
+tick();setInterval(tick,1000);
+
+/* petals */
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const shower=n=>{if(rm)return;for(let i=0;i<n;i++){const p=document.createElement('div');p.className='petal';
+ p.style.left=Math.random()*100+'vw';p.style.background=['#f08a12','#ffc107','#e2660a','#ffd21f'][i%4];
+ p.style.animationDuration=(3+Math.random()*3)+'s';p.style.animationDelay=(.6+Math.random()*1.5)+'s';
+ document.body.appendChild(p);setTimeout(()=>p.remove(),9000)}};
+
+document.getElementById('petals').addEventListener('click',()=>shower(30));
+
+/* music: original slow dholki in kaharwa with a bansuri-style tune, synthesised with Web Audio */
+let ac=null,master=null,verb=null,nb=null,playing=false,timer=null,step=0,nextT=0,drones=[];
+const slot=.17;
+const hz=m=>440*2**((m-69)/12);
+/* 16 half-matra slots: B=dha (bass+na), G=ge (bass), N=na, T=ti, K=ka ghost, H=dhi */
+const drum='B.G.N.T.N.KKH.N.';
+const jingle=[1,0,0,0,.6,0,.4,0,1,0,0,0,.6,0,.4,0];
+const phr=[[69,4],[71,2],[69,2],[66,4],[67,2],[66,2],[64,4],[66,2],[67,2],[69,8],
+ [69,4],[71,2],[74,2],[73,4],[71,2],[69,2],[67,4],[66,2],[64,2],[62,8],
+ [74,4],[74,2],[73,2],[71,4],[73,2],[74,2],[76,4],[74,2],[73,2],[71,8],
+ [71,2],[73,2],[74,4],[71,2],[69,2],[67,4],[66,2],[67,2],[69,4],[62,8]];
+const mel=[];phr.forEach(([m,l])=>{mel.push([m,l]);for(let i=1;i<l;i++)mel.push(null)});
+const env=(gn,t,a,pk,d)=>{gn.gain.setValueAtTime(0.0001,t);gn.gain.exponentialRampToValueAtTime(pk,t+a);gn.gain.exponentialRampToValueAtTime(0.0001,t+d)};
+const out=(node,wet)=>{node.connect(master);if(wet){const w=ac.createGain();w.gain.value=wet;node.connect(w).connect(verb)}};
+const bass=(t,glide)=>{const o=ac.createOscillator(),gn=ac.createGain();o.type='sine';
+ if(glide){o.frequency.setValueAtTime(70,t);o.frequency.linearRampToValueAtTime(98,t+.18)}else{o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(62,t+.28)}
+ env(gn,t,.004,.85,.38);o.connect(gn);out(gn,0);o.start(t);o.stop(t+.42)};
+const high=(t,v)=>{const o=ac.createOscillator(),gn=ac.createGain();o.type='triangle';o.frequency.value=v?410:350;env(gn,t,.002,v?.22:.14,.16);o.connect(gn);out(gn,.15);o.start(t);o.stop(t+.18);
+ const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g2=ac.createGain();n.buffer=nb;f.type='bandpass';f.frequency.value=3000;f.Q.value=3;env(g2,t,.001,v?.22:.12,.07);n.connect(f).connect(g2);out(g2,0);n.start(t);n.stop(t+.09)};
+const ka=t=>{const n=ac.createBufferSource(),f=ac.createBiquadFilter(),gn=ac.createGain();n.buffer=nb;f.type='bandpass';f.frequency.value=1100;f.Q.value=2;env(gn,t,.001,.1,.05);n.connect(f).connect(gn);out(gn,0);n.start(t);n.stop(t+.06)};
+const chimta=(t,v)=>{for(let r=0;r<3;r++){const n=ac.createBufferSource(),f=ac.createBiquadFilter(),gn=ac.createGain(),tt=t+r*.018;n.buffer=nb;f.type='highpass';f.frequency.value=7000;env(gn,tt,.001,.06*v,.12);n.connect(f).connect(gn);out(gn,.2);n.start(tt);n.stop(tt+.14)}};
+const flute=(m,t,dur)=>{const o=ac.createOscillator(),o2=ac.createOscillator(),gn=ac.createGain(),lfo=ac.createOscillator(),ld=ac.createGain();
+ o.type='sine';o2.type='triangle';o.frequency.value=hz(m);o2.frequency.value=hz(m)*2;
+ const g2=ac.createGain();g2.gain.value=.12;o2.connect(g2).connect(gn);
+ lfo.frequency.value=5.2;ld.gain.setValueAtTime(0,t);ld.gain.linearRampToValueAtTime(hz(m)*.006,t+Math.min(dur*.6,.5));lfo.connect(ld);ld.connect(o.frequency);ld.connect(o2.frequency);
+ o.frequency.setValueAtTime(hz(m)*.985,t);o.frequency.linearRampToValueAtTime(hz(m),t+.06);
+ gn.gain.setValueAtTime(0.0001,t);gn.gain.exponentialRampToValueAtTime(.16,t+.07);gn.gain.setValueAtTime(.16,t+dur*.75);gn.gain.exponentialRampToValueAtTime(0.0001,t+dur+.08);
+ o.connect(gn);out(gn,.35);[o,o2,lfo].forEach(x=>{x.start(t);x.stop(t+dur+.12)})};
+const startDrone=()=>{drones=[50,57,62].map((m,i)=>{const o=ac.createOscillator(),gn=ac.createGain(),f=ac.createBiquadFilter();o.type='sawtooth';o.frequency.value=hz(m);o.detune.value=i*3;
+ f.type='lowpass';f.frequency.value=500;gn.gain.value=.022;o.connect(f).connect(gn);out(gn,.3);o.start();return o})};
+const sched=()=>{while(nextT<ac.currentTime+.2){
+ const i=step%16,d=drum[i],bar=Math.floor(step/16);
+ if(bar>=1){if(d==='B'){bass(nextT);high(nextT,1)}else if(d==='G')bass(nextT,1);else if(d==='H'){bass(nextT);high(nextT,0)}else if(d==='N')high(nextT,1);else if(d==='T')high(nextT,0);else if(d==='K')ka(nextT);
+  if(jingle[i])chimta(nextT,jingle[i])}
+ if(bar>=2){const e=mel[(step-32)%mel.length];if(e)flute(e[0],nextT,e[1]*slot*.98)}
+ nextT+=slot;step++}};
+const mbtn=document.getElementById('mus');
+const ui=()=>{mbtn.classList.toggle('on',playing);mbtn.setAttribute('aria-pressed',playing);mbtn.setAttribute('aria-label',playing?'Pause music':'Play music')};
+const play=async()=>{try{
+ if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.75;
+  const comp=ac.createDynamicsCompressor();master.connect(comp).connect(ac.destination);
+  verb=ac.createConvolver();const len=ac.sampleRate*2.2,ir=ac.createBuffer(2,len,ac.sampleRate);
+  for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let k=0;k<len;k++)d[k]=(Math.random()*2-1)*(1-k/len)**3}
+  verb.buffer=ir;verb.connect(comp);
+  nb=ac.createBuffer(1,ac.sampleRate*.3,ac.sampleRate);const c=nb.getChannelData(0);for(let k=0;k<c.length;k++)c[k]=Math.random()*2-1}
+ await ac.resume();if(!drones.length)startDrone();
+ master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(.75,ac.currentTime,.1);
+ nextT=ac.currentTime+.05;clearInterval(timer);timer=setInterval(sched,25);playing=true;ui()}catch(e){playing=false;ui()}};
+const pause=()=>{clearInterval(timer);playing=false;ui();if(ac){master.gain.setTargetAtTime(0.0001,ac.currentTime,.08);setTimeout(()=>{if(!playing&&ac)ac.suspend()},400)}};
+mbtn.addEventListener('click',()=>playing?pause():play());
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pause()});
+
+/* curtains */
+const stage=document.getElementById('stage');
+const open=()=>{if(stage.classList.contains('open'))return;stage.classList.add('open');play();shower(45);setTimeout(()=>stage.classList.add('done'),rm?50:1900)};
+stage.addEventListener('click',open);
+stage.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+}
+</script>
+</body>
+</html>
